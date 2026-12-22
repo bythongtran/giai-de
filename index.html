@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cổng Luyện Đề • Minh Thông</title>
+  <title>Cổng Luyện Đề</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,22 +22,24 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            ink: '#0B1220',
-            surface: '#F4F7FB',
-            cobalt: {
-              50: '#EFF6FF',
-              100: '#DBEAFE',
-              200: '#BFDBFE',
-              500: '#2563EB',
-              600: '#1D4ED8',
-              700: '#1E40AF',
-              900: '#172554',
+            paper: '#FAF9F6',
+            obsidian: '#111318',
+            stonehair: '#E7E5E0',
+            pine: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#115E59',
+              900: '#134E4A',
             },
-            fpt: {
-              50: '#FFF7ED',
-              100: '#FFEDD5',
-              500: '#F97316',
-              600: '#EA580C',
+            amberwarm: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
             }
           }
         }
@@ -56,214 +58,179 @@
   <style>
     body {
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
-      background-color: #F4F7FB;
-      color: #0B1220;
+      background-color: #FAF9F6;
+      color: #111318;
       -webkit-font-smoothing: antialiased;
     }
     .katex { font-size: 1.04em; }
 
-    .dot-pattern {
-      background-image: radial-gradient(rgba(29, 78, 216, 0.085) 1.1px, transparent 1.1px);
-      background-size: 20px 20px;
+    .paper-grid {
+      background-image:
+        linear-gradient(to right, rgba(17, 19, 24, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 19, 24, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
 
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .view-enter {
-      animation: fadeSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    .view-anim {
+      animation: fadeUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .card-elevated {
+    .studio-card {
       background: #FFFFFF;
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      border: 1px solid #E7E5E0;
+      box-shadow: 0 1px 2px rgba(17, 19, 24, 0.03);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card-elevated:hover {
-      transform: translateY(-3px);
-      border-color: rgba(147, 197, 253, 0.9);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), 0 22px 38px -16px rgba(29, 78, 216, 0.14);
+    .studio-card:hover {
+      transform: translateY(-2px);
+      border-color: #0F766E;
+      box-shadow: 0 14px 30px -14px rgba(15, 118, 110, 0.18);
     }
 
     .opt-card {
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
     .opt-card.selected {
-      background-color: #EFF6FF;
-      border-color: #2563EB;
-      box-shadow: 0 0 0 1.5px #2563EB;
+      background-color: #F0FDFA;
+      border-color: #0F766E;
+      box-shadow: 0 0 0 1.5px #0F766E;
     }
     .opt-card.selected .opt-letter {
-      background-color: #2563EB;
+      background-color: #0F766E;
       color: #FFFFFF;
-      border-color: #2563EB;
+      border-color: #0F766E;
     }
 
     .tf-pill {
       transition: all 0.14s ease;
     }
     .tf-pill.active-true {
-      background-color: #059669;
-      border-color: #047857;
+      background-color: #0F766E;
+      border-color: #115E59;
       color: #FFFFFF;
-      box-shadow: 0 4px 10px -2px rgba(5, 150, 105, 0.35);
     }
     .tf-pill.active-false {
-      background-color: #E11D48;
-      border-color: #BE123C;
+      background-color: #BE123C;
+      border-color: #9F1239;
       color: #FFFFFF;
-      box-shadow: 0 4px 10px -2px rgba(225, 29, 72, 0.35);
     }
 
     .nav-btn-active {
-      box-shadow: 0 0 0 2.5px #0B1220;
+      box-shadow: 0 0 0 2px #111318;
       transform: scale(1.05);
     }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #EEF2F7; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    ::-webkit-scrollbar-track { background: #F3F1EC; }
+    ::-webkit-scrollbar-thumb { background: #D4D0C8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A8A29E; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: TRANG CHỦ — CỔNG LUYỆN ĐỀ CỦA MINH THÔNG                      -->
+  <!-- VIEW 1: TRANG CHỦ — CỔNG LUYỆN ĐỀ (NO LOGO, NO CANDIDATE NAME)        -->
   <!-- ===================================================================== -->
-  <div id="view-home" class="flex-1 flex flex-col view-enter">
-    <!-- Top Sticky Header -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-        <!-- 2 Synced Logos + Brand -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="flex items-center gap-2 bg-white border border-slate-200/90 px-2.5 py-1.5 rounded-xl shadow-xs shrink-0">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10"
-                 alt="Logo Sở GD&ĐT"
-                 class="h-7 sm:h-8 w-auto object-contain rounded"
-                 onerror="this.onerror=null;this.src='https://placehold.co/64x32/ffffff/1e3a8a?text=SGD%26DT';" />
-            <div class="h-5 w-px bg-slate-200"></div>
-            <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp"
-                 alt="Logo FPT School"
-                 class="h-7 sm:h-8 w-auto object-contain rounded"
-                 onerror="this.onerror=null;this.src='https://placehold.co/80x32/ffffff/f97316?text=FPT+School';" />
+  <div id="view-home" class="flex-1 flex flex-col view-anim">
+    <!-- Minimal Editorial Header -->
+    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-stonehair">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="./" onclick="event.preventDefault(); goHome();" class="flex items-center gap-2.5 group">
+          <span class="w-8 h-8 rounded-lg bg-obsidian text-white flex items-center justify-center font-mono text-xs font-extrabold tracking-tight group-hover:bg-pine-700 transition">
+            ĐỀ
+          </span>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-obsidian text-base tracking-tight block">Cổng Luyện Đề</span>
           </div>
-          <div class="hidden sm:block min-w-0">
-            <div class="font-display font-extrabold text-slate-900 text-sm md:text-base tracking-tight leading-tight">
-              Cổng Luyện Đề
-            </div>
-            <div class="text-[11px] font-medium text-slate-500">
-              Không gian ôn tập của Minh Thông
-            </div>
-          </div>
-        </div>
+        </a>
 
-        <!-- Nav & Student Badge -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600 whitespace-nowrap">
-            <a href="#section-exams" class="px-3.5 py-1.5 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">Kho đề thi</a>
-            <a href="#section-materials" class="px-3.5 py-1.5 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">Học liệu</a>
-            <a href="#section-history" class="px-3.5 py-1.5 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">Lịch sử điểm</a>
-          </nav>
-          <div class="flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-full bg-ink text-white text-xs sm:text-sm font-semibold shadow-sm whitespace-nowrap">
-            <span class="w-6 h-6 rounded-full bg-gradient-to-br from-fpt-500 to-amber-400 flex items-center justify-center text-[11px] font-extrabold text-white">MT</span>
-            <span>Minh Thông</span>
-          </div>
-        </div>
+        <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-semibold text-stone-600 whitespace-nowrap">
+          <a href="#section-exams" class="px-3 py-1.5 rounded-lg hover:bg-white hover:text-obsidian transition">Kho đề</a>
+          <a href="#section-materials" class="px-3 py-1.5 rounded-lg hover:bg-white hover:text-obsidian transition">Học liệu</a>
+          <a href="#section-history" class="px-3 py-1.5 rounded-lg hover:bg-white hover:text-obsidian transition">Lịch sử</a>
+        </nav>
       </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-11">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
 
-      <!-- HERO OVERVIEW -->
-      <section class="relative overflow-hidden rounded-[28px] bg-white border border-slate-200/90 shadow-sm dot-pattern">
-        <div class="absolute -top-28 -right-24 w-96 h-96 rounded-full bg-cobalt-500/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-28 -left-24 w-80 h-80 rounded-full bg-fpt-500/10 blur-3xl pointer-events-none"></div>
-
-        <div class="relative p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Left -->
+      <!-- EDITORIAL HERO -->
+      <section class="relative rounded-3xl bg-white border border-stonehair overflow-hidden paper-grid">
+        <div class="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt-50 border border-cobalt-100 text-cobalt-700 text-xs font-bold tracking-wide">
-              <span class="w-2 h-2 rounded-full bg-fpt-500"></span>
-              CỔNG LUYỆN ĐỀ ĐA MÔN • MINH THÔNG
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine-50 border border-pine-200 text-pine-800 text-[11px] font-extrabold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-pine-600"></span>
+              Hệ thống luyện thi trực tuyến đa môn
             </div>
 
-            <div>
-              <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-ink tracking-tight leading-[1.16]">
-                Tổng Quan Đề Luyện Của <span class="text-transparent bg-clip-text bg-gradient-to-r from-cobalt-600 via-blue-600 to-fpt-500">Minh Thông</span>
-              </h1>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                Chọn đề luyện theo môn học, kiểm tra thông số tại phòng chờ trước khi bấm giờ,
-                <strong class="text-slate-900">nộp bài ra điểm ngay</strong> kèm lời giải vắn tắt từng câu và lưu tự động lịch sử làm bài.
-              </p>
-            </div>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-obsidian tracking-tight leading-[1.14]">
+              Luyện đề tập trung,<br class="hidden sm:inline" />
+              <span class="text-pine-700">nộp bài ra điểm ngay.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl">
+              Mỗi đề thi có đường dẫn riêng (<code class="font-mono text-xs bg-stone-100 border border-stone-200 px-1.5 py-0.5 rounded text-obsidian">?de=ma-de</code>) giúp mở nhanh hoặc chia sẻ dễ dàng trên GitHub Pages, đi kèm phòng chờ chuẩn bị và chấm điểm tự động kèm lời giải chi tiết.
+            </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button onclick="openLobby('de-02')"
-                class="px-5 py-3 rounded-2xl bg-cobalt-600 hover:bg-cobalt-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-cobalt-600/25 transition inline-flex items-center gap-2">
-                <span>Vào phòng chờ Đề 02</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-              </button>
               <a href="#section-exams"
-                class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-sm transition">
-                Xem kho đề luyện
+                class="px-5 py-3 rounded-xl bg-obsidian hover:bg-pine-800 text-white font-bold text-sm transition inline-flex items-center gap-2">
+                <span>Chọn đề luyện ngay</span>
+                <span>↓</span>
+              </a>
+              <a href="#section-history"
+                class="px-5 py-3 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 font-bold text-sm transition">
+                Xem lịch sử điểm
               </a>
             </div>
           </div>
 
-          <!-- Right Real Stats Card (Zero Sample Data) -->
+          <!-- Real Metrics Panel (Zero Sample Data) -->
           <div class="lg:col-span-5">
-            <div class="bg-gradient-to-br from-ink via-slate-900 to-cobalt-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-slate-900/15 space-y-5 border border-white/10">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Dữ liệu thực tế</p>
-                  <h2 class="font-display text-base sm:text-lg font-extrabold text-white mt-0.5">Thống Kê Minh Thông</h2>
-                </div>
-                <span id="hero-rank-badge" class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-bold text-amber-300 whitespace-nowrap">
+            <div class="rounded-2xl bg-obsidian text-white p-6 space-y-5 shadow-xl shadow-stone-900/10">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Tổng quan thực tế</span>
+                <span id="hero-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-stone-300">
                   Chưa có lượt nộp
                 </span>
               </div>
 
-              <div class="grid grid-cols-2 gap-3">
-                <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-3.5">
-                  <div class="text-[11px] font-semibold text-slate-400 uppercase">Đề đã làm</div>
-                  <div class="mt-1 flex items-baseline gap-1">
-                    <span id="stat-completed" class="font-mono text-2xl font-extrabold text-white">0</span>
-                    <span id="stat-total-exams" class="text-xs text-slate-400 font-semibold">/ 3 đề</span>
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+                  <div class="text-[11px] font-semibold text-stone-400">Đề đã làm</div>
+                  <div class="mt-1 font-mono text-2xl font-extrabold text-white">
+                    <span id="stat-completed">0</span><span id="stat-total-exams" class="text-xs font-semibold text-stone-400 ml-1">/ 3</span>
                   </div>
                 </div>
-                <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-3.5">
-                  <div class="text-[11px] font-semibold text-slate-400 uppercase">Điểm trung bình</div>
-                  <div class="mt-1 flex items-baseline gap-1">
-                    <span id="stat-avg" class="font-mono text-2xl font-extrabold text-emerald-400">—</span>
-                    <span class="text-xs text-slate-400 font-semibold">/ 10</span>
+                <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+                  <div class="text-[11px] font-semibold text-stone-400">Lượt nộp bài</div>
+                  <div class="mt-1 font-mono text-2xl font-extrabold text-teal-300" id="stat-attempts">0</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+                  <div class="text-[11px] font-semibold text-stone-400">Điểm trung bình</div>
+                  <div class="mt-1 font-mono text-2xl font-extrabold text-white">
+                    <span id="stat-avg">—</span><span class="text-xs font-semibold text-stone-400 ml-1">/10</span>
                   </div>
                 </div>
-                <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-3.5">
-                  <div class="text-[11px] font-semibold text-slate-400 uppercase">Điểm cao nhất</div>
-                  <div class="mt-1 flex items-baseline gap-1">
-                    <span id="stat-best" class="font-mono text-2xl font-extrabold text-amber-300">—</span>
-                    <span class="text-xs text-slate-400 font-semibold">/ 10</span>
-                  </div>
-                </div>
-                <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-3.5">
-                  <div class="text-[11px] font-semibold text-slate-400 uppercase">Lượt nộp bài</div>
-                  <div class="mt-1 flex items-baseline gap-1">
-                    <span id="stat-attempts" class="font-mono text-2xl font-extrabold text-sky-400">0</span>
-                    <span class="text-xs text-slate-400 font-semibold">lượt</span>
+                <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+                  <div class="text-[11px] font-semibold text-stone-400">Điểm cao nhất</div>
+                  <div class="mt-1 font-mono text-2xl font-extrabold text-amber-300">
+                    <span id="stat-best">—</span><span class="text-xs font-semibold text-stone-400 ml-1">/10</span>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1.5">
-                  <span class="text-slate-300">Tiến độ hoàn thành kho đề</span>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-stone-400">Tiến độ hoàn thành</span>
                   <span id="stat-percent" class="font-mono text-white">0%</span>
                 </div>
-                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                  <div id="stat-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-cobalt-500 to-fpt-500 transition-all duration-500" style="width: 0%;"></div>
+                <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="stat-bar" class="h-full rounded-full bg-gradient-to-r from-pine-600 to-amber-400 transition-all duration-500" style="width: 0%;"></div>
                 </div>
               </div>
             </div>
@@ -271,16 +238,13 @@
         </div>
       </section>
 
-      <!-- SECTION 1: KHO ĐỀ LUYỆN THI -->
+      <!-- SECTION 1: KHO ĐỀ LUYỆN -->
       <section id="section-exams" class="space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stonehair pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600">Có phòng chờ • Chấm điểm ngay khi nộp</span>
-            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
-              Kho Đề Luyện Thi &amp; Ôn Tập
-            </h2>
+            <p class="text-[11px] font-extrabold uppercase tracking-widest text-pine-700">Danh mục đề thi</p>
+            <h2 class="font-display text-2xl font-extrabold text-obsidian mt-0.5">Kho Đề Luyện Tập</h2>
           </div>
-          <!-- Dynamic Subject Filter Bar -->
           <div id="subject-filter-bar" class="flex flex-wrap items-center gap-2"></div>
         </div>
 
@@ -289,211 +253,186 @@
 
       <!-- SECTION 2: HỌC LIỆU TƯƠNG TÁC -->
       <section id="section-materials" class="space-y-5">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-fpt-600">Học liệu bổ trợ tương tác</span>
-          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
-            Chuyên Đề Trực Quan &amp; Thực Hành
-          </h2>
+        <div class="border-b border-stonehair pb-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-amberwarm-700">Bổ trợ trực quan</p>
+          <h2 class="font-display text-2xl font-extrabold text-obsidian mt-0.5">Học Liệu Tương Tác</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <a href="./Bí Kíp Nhìn Hình 5 Giây - 3 Loại Đồ Thị Trọng Tâm.html"
-             class="card-elevated group rounded-3xl p-6 flex flex-col justify-between gap-5">
-            <div class="space-y-3">
+             class="studio-card group rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                  Toán 12 • Lý thuyết trực quan
-                </span>
-                <span class="text-xs font-semibold text-slate-400">3 dạng đồ thị</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-stone-100 text-stone-700">Toán 12 • Lý thuyết</span>
+                <span class="font-mono text-xs text-stone-400">3 dạng đồ thị</span>
               </div>
-              <h3 class="font-display text-lg sm:text-xl font-extrabold text-ink group-hover:text-cobalt-600 transition">
+              <h3 class="font-display text-lg font-extrabold text-obsidian group-hover:text-pine-700 transition">
                 Bí Kíp "Nhìn Hình 5 Giây" – 3 Loại Đồ Thị Trọng Tâm
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Mô phỏng tương tác hàm bậc ba, phân thức bậc nhất/bậc nhất và bậc hai/bậc nhất. Kéo thanh trượt quan sát tiệm cận, tâm đối xứng và dấu hệ số tức thì.
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Mô phỏng trực quan hàm bậc ba và hai dạng hàm phân thức hữu tỉ, kéo thanh trượt quan sát tiệm cận và dấu hệ số tức thì.
               </p>
             </div>
-            <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Bậc ba</span>
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Tiệm cận xiên</span>
-              </div>
-              <span class="inline-flex items-center gap-1 text-sm font-bold text-cobalt-600 group-hover:translate-x-1 transition whitespace-nowrap shrink-0">
-                Mở học liệu →
-              </span>
+            <div class="flex items-center justify-between pt-3 border-t border-stone-100 text-sm font-bold text-pine-700">
+              <span>Mở học liệu</span>
+              <span class="group-hover:translate-x-1 transition">→</span>
             </div>
           </a>
 
           <a href="./Thực Hành Phác Thảo & Đọc Đồ Thị Hàm Số (5 Bài Tập).html"
-             class="card-elevated group rounded-3xl p-6 flex flex-col justify-between gap-5">
-            <div class="space-y-3">
+             class="studio-card group rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-fpt-50 text-fpt-600 border border-fpt-100">
-                  Toán 12 • Thực hành tương tác
-                </span>
-                <span class="text-xs font-semibold text-slate-400">5 bài • 19 ý</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amberwarm-50 text-amberwarm-700">Toán 12 • Thực hành</span>
+                <span class="font-mono text-xs text-stone-400">5 bài • 19 ý</span>
               </div>
-              <h3 class="font-display text-lg sm:text-xl font-extrabold text-ink group-hover:text-fpt-600 transition">
+              <h3 class="font-display text-lg font-extrabold text-obsidian group-hover:text-amberwarm-700 transition">
                 Thực Hành Phác Thảo &amp; Đọc Đồ Thị Hàm Số (5 Bài Tập)
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Luyện kỹ năng đọc bảng biến thiên, tìm tiệm cận, cực trị và xác định dấu hệ số từ đồ thị SVG chuẩn xác, kiểm tra đáp án ngay từng ý.
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Luyện kỹ năng đọc bảng biến thiên, tìm tiệm cận, cực trị và xác định dấu hệ số từ đồ thị SVG chuẩn xác, chấm ngay từng ý.
               </p>
             </div>
-            <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">5 bài trọng tâm</span>
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">19 câu nhỏ</span>
-              </div>
-              <span class="inline-flex items-center gap-1 text-sm font-bold text-fpt-600 group-hover:translate-x-1 transition whitespace-nowrap shrink-0">
-                Vào thực hành →
-              </span>
+            <div class="flex items-center justify-between pt-3 border-t border-stone-100 text-sm font-bold text-amberwarm-700">
+              <span>Vào thực hành</span>
+              <span class="group-hover:translate-x-1 transition">→</span>
             </div>
           </a>
         </div>
       </section>
 
-      <!-- SECTION 3: LỊCH SỬ NỘP BÀI THỰC TẾ -->
+      <!-- SECTION 3: LỊCH SỬ NỘP BÀI -->
       <section id="section-history" class="space-y-4">
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex items-end justify-between gap-3 border-b border-stonehair pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Chỉ hiển thị bài làm thật đã nộp</span>
-            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
-              Lịch Sử Nộp Bài Của Minh Thông
-            </h2>
+            <p class="text-[11px] font-extrabold uppercase tracking-widest text-stone-500">Lưu cục bộ trên trình duyệt</p>
+            <h2 class="font-display text-2xl font-extrabold text-obsidian mt-0.5">Lịch Sử Nộp Bài</h2>
           </div>
-          <button id="btn-clear-history" onclick="clearHistory()" class="hidden text-xs font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-xl transition">
+          <button id="btn-clear-history" onclick="clearHistory()" class="hidden text-xs font-bold text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">
             Xóa lịch sử
           </button>
         </div>
 
-        <div id="history-container" class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs"></div>
+        <div id="history-container" class="bg-white rounded-2xl border border-stonehair overflow-hidden"></div>
       </section>
     </main>
 
-    <footer class="border-t border-slate-200/80 bg-white mt-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <div class="flex items-center gap-2.5">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10" alt="Sở GD&ĐT" class="h-6 w-auto object-contain rounded" />
-          <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp" alt="FPT School" class="h-6 w-auto object-contain rounded" />
-          <span class="font-semibold text-slate-700">Cổng Luyện Đề – Minh Thông</span>
-        </div>
-        <div>Hệ thống luyện đề đa môn • Chấm điểm tự động 100%</div>
+    <footer class="border-t border-stonehair bg-white mt-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+        <span class="font-semibold text-obsidian">Cổng Luyện Đề</span>
+        <span>Hỗ trợ liên kết trực tiếp theo mã đề (<code class="font-mono">?de=...</code>) • Chấm điểm tự động</span>
       </div>
     </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: TRANG CHỜ TRƯỚC KHI VÀO LÀM BÀI (PRE-EXAM LOBBY)              -->
+  <!-- VIEW 2: TRANG CHỜ TRƯỚC KHI VÀO LÀM BÀI (DUY NHẤT CÓ 2 LOGO + TÊN)    -->
   <!-- ===================================================================== -->
-  <div id="view-lobby" class="hidden min-h-screen flex flex-col bg-surface dot-pattern view-enter">
-    <!-- Top bar -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <div id="view-lobby" class="hidden min-h-screen flex flex-col bg-paper paper-grid view-anim">
+    <!-- Minimal top navigation -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-stonehair">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <button onclick="goHome()"
-          class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
+          class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
           <span>←</span>
           <span>Về Cổng Luyện Đề</span>
         </button>
 
-        <div class="flex items-center gap-2 bg-white border border-slate-200 px-2.5 py-1 rounded-xl">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10"
-               alt="Logo Sở GD&ĐT" class="h-6 w-auto object-contain rounded"
-               onerror="this.onerror=null;this.src='https://placehold.co/56x24/ffffff/1e3a8a?text=SGD';" />
-          <div class="h-4 w-px bg-slate-200"></div>
-          <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp"
-               alt="Logo FPT School" class="h-6 w-auto object-contain rounded"
-               onerror="this.onerror=null;this.src='https://placehold.co/64x24/ffffff/f97316?text=FPT';" />
-        </div>
+        <button onclick="copyDirectExamLink()"
+          class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-pine-50 hover:border-pine-300 text-stone-700 hover:text-pine-800 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition">
+          <span id="lobby-url-chip">?de=de-02</span>
+          <span class="font-sans text-[11px] font-bold text-pine-700">Sao chép link</span>
+        </button>
       </div>
     </header>
 
     <!-- Centered Waiting Room Card -->
     <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
-      <div class="max-w-2xl w-full bg-white rounded-[28px] shadow-xl shadow-slate-900/8 border border-slate-200/90 overflow-hidden">
-        <!-- Header Banner with 2 Synced Logos -->
-        <div class="bg-gradient-to-br from-ink via-cobalt-900 to-cobalt-700 text-white px-6 sm:px-8 py-7 text-center relative overflow-hidden">
-          <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-fpt-500/20 blur-2xl pointer-events-none"></div>
+      <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl shadow-stone-900/8 border border-stonehair overflow-hidden">
+        <!-- Header Banner with the 2 Synced Logos (ONLY HERE) -->
+        <div class="bg-obsidian text-white px-6 sm:px-8 py-7 text-center relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-pine-600/25 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-amber-500/15 blur-3xl pointer-events-none"></div>
+
           <div class="relative">
-            <div class="inline-flex items-center gap-3 bg-white px-3.5 py-2 rounded-2xl shadow-md mb-4">
+            <!-- 2 Logo đồng bộ từ Đề 02 (chỉ hiển thị tại Trang chờ) -->
+            <div class="inline-flex items-center gap-3.5 bg-white px-4 py-2 rounded-2xl shadow-md mb-5">
               <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10"
-                   alt="Logo Sở GD&ĐT" class="h-9 sm:h-10 w-auto object-contain rounded"
-                   onerror="this.onerror=null;this.src='https://placehold.co/72x36/ffffff/1e3a8a?text=SGD%26DT';" />
-              <div class="h-7 w-px bg-slate-200"></div>
+                   alt="Logo Sở GD&ĐT"
+                   class="h-10 sm:h-11 w-auto object-contain rounded"
+                   onerror="this.onerror=null;this.src='https://placehold.co/72x40/ffffff/1e3a8a?text=SGD%26DT';" />
+              <div class="h-7 w-px bg-stone-200"></div>
               <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp"
-                   alt="Logo FPT School" class="h-9 sm:h-10 w-auto object-contain rounded"
-                   onerror="this.onerror=null;this.src='https://placehold.co/96x36/ffffff/f97316?text=FPT+School';" />
+                   alt="Logo FPT School"
+                   class="h-10 sm:h-11 w-auto object-contain rounded"
+                   onerror="this.onerror=null;this.src='https://placehold.co/96x40/ffffff/f97316?text=FPT+School';" />
             </div>
 
             <div>
-              <span id="lobby-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold uppercase tracking-wider text-blue-100">
+              <span id="lobby-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-extrabold uppercase tracking-widest text-teal-200">
                 PHÒNG CHỜ THI
               </span>
             </div>
+
             <h1 id="lobby-title" class="font-display text-xl sm:text-3xl font-extrabold tracking-tight mt-3 leading-snug">
               Đề Thi Thử
             </h1>
-            <p id="lobby-subtitle" class="text-xs sm:text-sm text-blue-100/90 mt-1.5 max-w-lg mx-auto"></p>
+            <p id="lobby-subtitle" class="text-xs sm:text-sm text-stone-300 mt-1.5 max-w-lg mx-auto"></p>
           </div>
         </div>
 
-        <!-- Body -->
+        <!-- Waiting Room Body -->
         <div class="p-6 sm:p-8 space-y-6">
-          <!-- 3 Real Spec Boxes -->
+          <!-- Specs -->
           <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
-              <div id="lobby-duration" class="font-mono text-2xl font-extrabold text-cobalt-700">90</div>
-              <div class="text-[11px] font-bold text-slate-500 uppercase mt-0.5">Phút làm bài</div>
+            <div class="bg-paper border border-stonehair rounded-2xl p-3.5">
+              <div id="lobby-duration" class="font-mono text-2xl font-extrabold text-pine-700">90</div>
+              <div class="text-[11px] font-bold text-stone-500 uppercase mt-0.5">Phút làm bài</div>
             </div>
-            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
-              <div id="lobby-total-q" class="font-mono text-2xl font-extrabold text-indigo-700">22</div>
-              <div class="text-[11px] font-bold text-slate-500 uppercase mt-0.5">Tổng số câu</div>
+            <div class="bg-paper border border-stonehair rounded-2xl p-3.5">
+              <div id="lobby-total-q" class="font-mono text-2xl font-extrabold text-obsidian">22</div>
+              <div class="text-[11px] font-bold text-stone-500 uppercase mt-0.5">Tổng số câu</div>
             </div>
-            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
-              <div id="lobby-max-score" class="font-mono text-2xl font-extrabold text-emerald-700">10,0</div>
-              <div class="text-[11px] font-bold text-slate-500 uppercase mt-0.5">Thang điểm</div>
+            <div class="bg-paper border border-stonehair rounded-2xl p-3.5">
+              <div id="lobby-max-score" class="font-mono text-2xl font-extrabold text-amberwarm-700">10,0</div>
+              <div class="text-[11px] font-bold text-stone-500 uppercase mt-0.5">Thang điểm</div>
             </div>
           </div>
 
           <!-- Structure Breakdown -->
-          <div class="bg-cobalt-50/60 border border-cobalt-100 rounded-2xl p-4 sm:p-5 space-y-2.5">
-            <div class="text-xs font-extrabold text-cobalt-900 uppercase tracking-wider">Cấu trúc đề thi &amp; Biểu điểm</div>
-            <div id="lobby-structure" class="space-y-2 text-xs sm:text-sm text-slate-700"></div>
+          <div class="bg-pine-50/70 border border-pine-200/80 rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <div class="text-[11px] font-extrabold text-pine-900 uppercase tracking-wider">Cấu trúc đề &amp; Thang điểm</div>
+            <div id="lobby-structure" class="space-y-2 text-xs sm:text-sm text-stone-700"></div>
           </div>
 
-          <!-- Previous Real Attempt Info (hidden if none) -->
-          <div id="lobby-prev-record" class="hidden flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900"></div>
+          <!-- Previous Real Record (only shown if exists in localStorage) -->
+          <div id="lobby-prev-record" class="hidden flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-amberwarm-50 border border-amberwarm-100 text-xs sm:text-sm text-amberwarm-700"></div>
 
-          <!-- Candidate Name Input -->
+          <!-- Default Candidate Name Input (ONLY HERE: Trần Ngọc Minh Thông) -->
           <div class="space-y-1.5">
-            <label for="lobby-candidate-input" class="block text-xs font-extrabold text-slate-600 uppercase tracking-wide">
-              Thí sinh dự thi:
+            <label for="lobby-candidate-input" class="block text-xs font-extrabold text-stone-600 uppercase tracking-wide">
+              Họ và tên thí sinh:
             </label>
-            <input id="lobby-candidate-input" type="text" value="Minh Thông"
-              placeholder="Nhập họ tên thí sinh..."
-              class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-white focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-100 focus:outline-none text-sm font-bold text-slate-900 transition" />
+            <input id="lobby-candidate-input" type="text" value="Trần Ngọc Minh Thông"
+              placeholder="Nhập họ và tên thí sinh..."
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white focus:border-pine-700 focus:ring-2 focus:ring-pine-100 focus:outline-none text-sm font-bold text-obsidian transition" />
           </div>
 
           <!-- Notice -->
-          <div class="flex items-start gap-2.5 text-xs text-slate-500 bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5 leading-relaxed">
-            <svg class="w-4 h-4 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5"/>
-            </svg>
-            <span>
-              Đồng hồ sẽ <strong>chỉ bắt đầu đếm ngược</strong> sau khi nhấn nút bên dưới. Khi nộp bài, hệ thống sẽ <strong>chấm điểm tự động ngay lập tức</strong> và hiển thị lời giải chi tiết.
-            </span>
-          </div>
+          <p class="text-xs text-stone-500 text-center leading-relaxed">
+            Đồng hồ chỉ bắt đầu đếm ngược khi nhấn <strong>Bắt đầu làm bài</strong>. Nộp bài hệ thống sẽ chấm điểm và hiện lời giải chi tiết ngay lập tức.
+          </p>
 
-          <!-- Start CTA -->
-          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <!-- Actions -->
+          <div class="flex flex-col sm:flex-row gap-3">
             <button onclick="goHome()"
-              class="sm:w-1/3 py-3.5 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+              class="sm:w-1/3 py-3.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-bold text-sm transition">
               Chọn đề khác
             </button>
             <button onclick="startExamFromLobby()"
-              class="sm:flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-cobalt-600 to-blue-600 hover:from-cobalt-700 hover:to-blue-700 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-cobalt-600/30 transition flex items-center justify-center gap-2">
+              class="sm:flex-1 py-3.5 rounded-xl bg-pine-700 hover:bg-pine-800 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-pine-700/25 transition flex items-center justify-center gap-2">
               <span>BẮT ĐẦU LÀM BÀI</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              <span>→</span>
             </button>
           </div>
         </div>
@@ -502,93 +441,78 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: PHÒNG THI TRỰC TUYẾN                                          -->
+  <!-- VIEW 3: PHÒNG THI TRỰC TUYẾN (DISTRACTION-FREE, NO LOGO)              -->
   <!-- ===================================================================== -->
-  <div id="view-exam" class="hidden min-h-screen flex flex-col bg-surface view-enter">
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+  <div id="view-exam" class="hidden min-h-screen flex flex-col bg-paper view-anim">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stonehair">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Left -->
-        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button onclick="confirmExitToHome()" title="Quay về Trang chủ"
-            class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0 transition whitespace-nowrap">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <button onclick="confirmExitToHome()"
+            class="px-3 py-1.5 rounded-lg border border-stone-200 bg-paper hover:bg-stone-100 text-stone-700 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0 transition whitespace-nowrap">
             <span>←</span>
             <span class="hidden sm:inline">Trang chủ</span>
           </button>
 
-          <div class="hidden md:flex items-center gap-1.5 bg-white border border-slate-200 px-2 py-1 rounded-xl shrink-0">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10"
-                 alt="Logo Sở GD&ĐT" class="h-6 w-auto object-contain rounded"
-                 onerror="this.onerror=null;this.src='https://placehold.co/56x24/ffffff/1e3a8a?text=SGD';" />
-            <div class="h-4 w-px bg-slate-200"></div>
-            <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp"
-                 alt="Logo FPT School" class="h-6 w-auto object-contain rounded"
-                 onerror="this.onerror=null;this.src='https://placehold.co/64x24/ffffff/f97316?text=FPT';" />
-          </div>
-
           <div class="min-w-0">
-            <h1 id="exam-header-title" class="font-display font-extrabold text-ink text-sm sm:text-base truncate">
-              Đề Thi Thử
-            </h1>
-            <p id="exam-header-sub" class="text-[11px] text-slate-500 truncate"></p>
+            <div class="flex items-center gap-2">
+              <span id="exam-header-code" class="hidden sm:inline-block font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-pine-50 text-pine-800 border border-pine-200 shrink-0"></span>
+              <h1 id="exam-header-title" class="font-display font-extrabold text-obsidian text-sm sm:text-base truncate"></h1>
+            </div>
+            <p id="exam-header-sub" class="text-[11px] text-stone-500 truncate"></p>
           </div>
         </div>
 
         <!-- Right -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div class="hidden lg:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold whitespace-nowrap">
-            <button id="mode-focus-btn" onclick="setExamViewMode('focus')" class="px-3 py-1 rounded-lg bg-white text-slate-900 shadow-xs transition">Từng câu</button>
-            <button id="mode-all-btn" onclick="setExamViewMode('all')" class="px-3 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition">Toàn bộ đề</button>
+          <div class="hidden lg:flex items-center bg-stone-100 p-1 rounded-lg border border-stone-200 text-xs font-bold whitespace-nowrap">
+            <button id="mode-focus-btn" onclick="setExamViewMode('focus')" class="px-3 py-1 rounded-md bg-white text-obsidian shadow-xs transition">Từng câu</button>
+            <button id="mode-all-btn" onclick="setExamViewMode('all')" class="px-3 py-1 rounded-md text-stone-500 hover:text-obsidian transition">Toàn bộ đề</button>
           </div>
 
-          <div id="exam-timer-pill" class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 sm:px-3.5 py-1.5 rounded-xl whitespace-nowrap">
-            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
-            </svg>
-            <span id="exam-timer-text" class="font-mono font-extrabold text-sm sm:text-base text-amber-800 tabular-nums">90:00</span>
+          <div id="exam-timer-pill" class="flex items-center gap-1.5 bg-amberwarm-50 border border-amberwarm-100 px-3 py-1.5 rounded-lg whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-amberwarm-600"></span>
+            <span id="exam-timer-text" class="font-mono font-extrabold text-sm sm:text-base text-amberwarm-700 tabular-nums">90:00</span>
             <button id="btn-pause-timer" onclick="toggleTimerPause()"
-              class="ml-1 text-[11px] font-bold text-amber-700 hover:text-amber-900 underline hidden sm:inline">
+              class="ml-1 text-[11px] font-bold text-amberwarm-700 hover:text-obsidian underline hidden sm:inline">
               Tạm dừng
             </button>
           </div>
 
           <button onclick="requestSubmitExam()"
-            class="px-3.5 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-cobalt-600 to-blue-600 hover:from-cobalt-700 hover:to-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-cobalt-600/25 transition whitespace-nowrap">
+            class="px-4 sm:px-5 py-2 rounded-lg bg-pine-700 hover:bg-pine-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition whitespace-nowrap">
             Nộp bài &amp; Chấm điểm
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Side-by-side workspace on desktop (lg:flex-row) -->
+    <!-- Side-by-side workspace on desktop -->
     <div class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 flex flex-col lg:flex-row gap-5 items-start">
-      <!-- Left Main Question Workspace -->
       <main class="w-full lg:flex-1 min-w-0 space-y-4">
         <!-- FOCUS MODE -->
-        <div id="exam-focus-container" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div id="exam-focus-container" class="bg-white rounded-2xl border border-stonehair shadow-xs overflow-hidden">
+          <div class="px-5 sm:px-7 py-4 bg-paper/70 border-b border-stonehair flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-              <span id="q-badge" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-cobalt-100 text-cobalt-800">PHẦN I</span>
-              <h2 id="q-title" class="font-display font-extrabold text-ink text-base sm:text-lg">Câu 1</h2>
+              <span id="q-badge" class="px-2.5 py-1 rounded-md text-xs font-extrabold bg-pine-50 text-pine-800 border border-pine-200">PHẦN I</span>
+              <h2 id="q-title" class="font-display font-extrabold text-obsidian text-base sm:text-lg">Câu 1</h2>
             </div>
             <button id="q-flag-btn" onclick="toggleCurrentFlag()"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-amber-50 hover:border-amber-400 text-xs font-bold text-slate-600 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2z"/>
-              </svg>
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-amberwarm-50 hover:border-amberwarm-500 text-xs font-bold text-stone-600 transition">
               <span id="q-flag-label">Đánh dấu xem lại</span>
             </button>
           </div>
 
           <div id="q-content" class="p-5 sm:p-7 text-sm sm:text-base leading-relaxed min-h-[340px]"></div>
 
-          <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-t border-slate-200 flex items-center justify-between gap-3">
+          <div class="px-5 sm:px-7 py-4 bg-paper/70 border-t border-stonehair flex items-center justify-between gap-3">
             <button id="btn-prev-q" onclick="stepQuestion(-1)"
-              class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+              class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-stone-700 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
               ← Câu trước
             </button>
-            <span id="q-progress-counter" class="font-mono text-xs sm:text-sm font-bold text-slate-500">1 / 22</span>
+            <span id="q-progress-counter" class="font-mono text-xs sm:text-sm font-bold text-stone-500">1 / 22</span>
             <button id="btn-next-q" onclick="stepQuestion(1)"
-              class="px-5 py-2.5 rounded-xl bg-ink hover:bg-slate-800 text-white font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+              class="px-5 py-2.5 rounded-xl bg-obsidian hover:bg-stone-800 text-white font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
               Câu tiếp →
             </button>
           </div>
@@ -599,31 +523,31 @@
       </main>
 
       <!-- Right Sticky Sidebar -->
-      <aside class="w-full lg:w-[320px] xl:w-[340px] shrink-0 lg:sticky lg:top-20 bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <aside class="w-full lg:w-[320px] xl:w-[340px] shrink-0 lg:sticky lg:top-20 bg-white rounded-2xl border border-stonehair shadow-xs p-5 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-stone-100">
           <div>
-            <h3 class="font-display font-extrabold text-ink text-sm">Bảng Câu Hỏi</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">Nhấn số câu để chuyển nhanh</p>
+            <h3 class="font-display font-extrabold text-obsidian text-sm">Bảng Câu Hỏi</h3>
+            <p class="text-[11px] text-stone-500 mt-0.5">Nhấn số câu để chuyển nhanh</p>
           </div>
-          <span id="sidebar-done-pill" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-cobalt-50 text-cobalt-700 border border-cobalt-100">
+          <span id="sidebar-done-pill" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-md bg-pine-50 text-pine-800 border border-pine-200">
             0/22
           </span>
         </div>
 
-        <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
-          <div id="sidebar-progress-bar" class="h-full rounded-full bg-gradient-to-r from-cobalt-500 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+        <div class="h-1.5 rounded-full bg-stone-100 overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full rounded-full bg-pine-600 transition-all duration-300" style="width: 0%;"></div>
         </div>
 
-        <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-500">
-          <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-cobalt-600 inline-block"></i> Đã làm</span>
+        <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-stone-500">
+          <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-pine-700 inline-block"></i> Đã làm</span>
           <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></i> Xem lại</span>
-          <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300 inline-block"></i> Chưa làm</span>
+          <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-stone-100 border border-stone-300 inline-block"></i> Chưa làm</span>
         </div>
 
         <div id="sidebar-palette" class="space-y-4"></div>
 
         <button onclick="requestSubmitExam()"
-          class="w-full py-3 rounded-2xl bg-gradient-to-r from-cobalt-600 to-blue-600 hover:from-cobalt-700 hover:to-blue-700 text-white font-extrabold text-sm shadow-md shadow-cobalt-600/20 transition">
+          class="w-full py-3 rounded-xl bg-pine-700 hover:bg-pine-800 text-white font-extrabold text-sm shadow-sm transition">
           Nộp bài &amp; Xem điểm ngay
         </button>
       </aside>
@@ -631,29 +555,23 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 4: KẾT QUẢ CHẤM ĐIỂM TỰ ĐỘNG & LỜI GIẢI CHI TIẾT                 -->
+  <!-- VIEW 4: KẾT QUẢ CHẤM ĐIỂM TỰ ĐỘNG (NO LOGO)                           -->
   <!-- ===================================================================== -->
-  <div id="view-result" class="hidden min-h-screen flex flex-col bg-surface view-enter">
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+  <div id="view-result" class="hidden min-h-screen flex flex-col bg-paper view-anim">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stonehair">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="flex items-center gap-1.5 bg-white border border-slate-200 px-2 py-1 rounded-xl shrink-0">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10"
-                 alt="Logo Sở GD&ĐT" class="h-6 w-auto object-contain rounded" />
-            <div class="h-4 w-px bg-slate-200"></div>
-            <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp"
-                 alt="Logo FPT School" class="h-6 w-auto object-contain rounded" />
-          </div>
-          <span id="res-header-candidate" class="font-display font-extrabold text-ink text-sm sm:text-base truncate">Kết Quả Chấm Điểm</span>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-pine-700 text-white flex items-center justify-center font-mono text-[11px] font-extrabold shrink-0">✓</span>
+          <span class="font-display font-extrabold text-obsidian text-sm sm:text-base truncate">Kết Quả Chấm Điểm</span>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
           <button onclick="copyResultSummary()"
-            class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition whitespace-nowrap">
+            class="px-3 py-2 rounded-lg bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs sm:text-sm font-bold transition whitespace-nowrap">
             Sao chép kết quả
           </button>
           <button onclick="goHome()"
-            class="px-3.5 py-2 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+            class="px-3.5 py-2 rounded-lg bg-obsidian hover:bg-stone-800 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
             ← Về Trang chủ
           </button>
         </div>
@@ -661,31 +579,31 @@
     </header>
 
     <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="bg-gradient-to-r from-ink via-cobalt-900 to-cobalt-700 text-white px-6 sm:px-8 py-6">
+      <section class="bg-white rounded-3xl border border-stonehair shadow-xs overflow-hidden">
+        <div class="bg-obsidian text-white px-6 sm:px-8 py-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2">
-                <span id="res-exam-code" class="px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-extrabold tracking-wider">ĐỀ</span>
-                <span id="res-time-meta" class="text-xs text-blue-100 font-medium"></span>
+                <span id="res-exam-code" class="px-2.5 py-0.5 rounded bg-white/10 font-mono text-xs font-extrabold tracking-wider text-teal-200"></span>
+                <span id="res-time-meta" class="text-xs text-stone-300 font-medium"></span>
               </div>
               <h1 id="res-exam-title" class="font-display text-xl sm:text-2xl font-extrabold"></h1>
-              <p class="text-xs sm:text-sm text-blue-100">Thí sinh: <strong id="res-candidate-name" class="text-white">Minh Thông</strong> • Đã lưu vào lịch sử trang chủ</p>
+              <p class="text-xs sm:text-sm text-stone-300">Thí sinh: <strong id="res-candidate-name" class="text-white"></strong> • Đã lưu vào lịch sử</p>
             </div>
 
-            <div class="flex items-center gap-4 bg-white/10 border border-white/15 backdrop-blur-sm rounded-2xl px-5 py-3.5 self-start sm:self-center">
+            <div class="flex items-center gap-4 bg-white/[0.06] border border-white/10 rounded-2xl px-5 py-3.5 self-start sm:self-center">
               <div class="text-center">
-                <div class="text-[11px] uppercase tracking-wider font-bold text-blue-200">Tổng điểm</div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400">Tổng điểm</div>
                 <div class="flex items-baseline gap-1 mt-0.5">
                   <span id="res-total-score" class="font-mono text-3xl sm:text-4xl font-extrabold text-white">0,00</span>
-                  <span id="res-max-score" class="font-mono text-sm font-bold text-blue-200">/ 10,00</span>
+                  <span id="res-max-score" class="font-mono text-sm font-bold text-stone-400">/ 10,00</span>
                 </div>
                 <div id="res-scaled-note" class="hidden text-[11px] font-bold text-amber-300 mt-0.5"></div>
               </div>
-              <div class="h-12 w-px bg-white/20"></div>
+              <div class="h-12 w-px bg-white/15"></div>
               <div>
-                <div id="res-rank-pill" class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold text-center whitespace-nowrap"></div>
-                <div id="res-accuracy-text" class="text-xs text-blue-100 font-semibold mt-1.5 text-center whitespace-nowrap"></div>
+                <div id="res-rank-pill" class="px-3 py-1 rounded-full bg-pine-600 text-white text-xs font-extrabold text-center whitespace-nowrap"></div>
+                <div id="res-accuracy-text" class="text-xs text-stone-300 font-semibold mt-1.5 text-center whitespace-nowrap"></div>
               </div>
             </div>
           </div>
@@ -694,14 +612,14 @@
         <div class="p-6 sm:p-8 space-y-5">
           <div id="res-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-100">
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="setReviewFilter('all')" id="filter-all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-ink text-white transition">Tất cả câu</button>
-              <button onclick="setReviewFilter('wrong')" id="filter-wrong" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Câu sai / Chưa làm</button>
-              <button onclick="setReviewFilter('correct')" id="filter-correct" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Câu đúng</button>
+              <button onclick="setReviewFilter('all')" id="filter-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-white transition">Tất cả câu</button>
+              <button onclick="setReviewFilter('wrong')" id="filter-wrong" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Câu sai / Chưa làm</button>
+              <button onclick="setReviewFilter('correct')" id="filter-correct" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Câu đúng</button>
             </div>
             <button onclick="retakeCurrentExam()"
-              class="px-4 py-2 rounded-xl bg-cobalt-50 hover:bg-cobalt-100 text-cobalt-700 border border-cobalt-200 font-bold text-xs sm:text-sm transition">
+              class="px-4 py-2 rounded-lg bg-pine-50 hover:bg-pine-100 text-pine-800 border border-pine-200 font-bold text-xs sm:text-sm transition">
               ↻ Làm lại đề này
             </button>
           </div>
@@ -715,22 +633,22 @@
   <!-- ===================================================================== -->
   <!-- MODAL & TOAST                                                         -->
   <!-- ===================================================================== -->
-  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <h3 id="modal-title" class="font-display text-lg font-extrabold text-ink">Xác nhận</h3>
-      <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-obsidian/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stonehair space-y-4">
+      <h3 id="modal-title" class="font-display text-lg font-extrabold text-obsidian">Xác nhận</h3>
+      <p id="modal-desc" class="text-sm text-stone-600 leading-relaxed"></p>
       <div class="flex items-center justify-end gap-2.5 pt-2">
-        <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-bold text-sm transition">
           Hủy
         </button>
-        <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm shadow-sm transition">
+        <button id="modal-confirm-btn" class="px-5 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white font-bold text-sm transition">
           Xác nhận
         </button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-ink text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold opacity-0 translate-y-2 pointer-events-none transition-all duration-200">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-obsidian text-white px-4 py-3 rounded-xl shadow-xl text-sm font-semibold opacity-0 translate-y-2 pointer-events-none transition-all duration-200">
     Thông báo
   </div>
 
@@ -738,12 +656,13 @@
     // =========================================================================
     // STATE (100% REAL DATA — ZERO SAMPLE DATA)
     // =========================================================================
-    const STORAGE_KEY = 'minh_thong_portal_history_v1';
+    const STORAGE_KEY = 'cong_luyen_de_history_v2';
+    const DEFAULT_CANDIDATE_NAME = 'Trần Ngọc Minh Thông';
     const EXAMS = window.MINH_THONG_EXAMS || [];
 
     let pendingExam = null;
     let activeExam = null;
-    let candidateName = 'Minh Thông';
+    let candidateName = DEFAULT_CANDIDATE_NAME;
     let flatQuestions = [];
     let currentIdx = 0;
     let viewMode = 'focus';
@@ -756,6 +675,62 @@
     let lastResult = null;
     let reviewFilter = 'all';
     let selectedSubject = 'ALL';
+
+    // =========================================================================
+    // URL ROUTING FOR GITHUB PAGES (?de=<exam-id> & #de=<exam-id>)
+    // =========================================================================
+    function getExamIdFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get('de') || params.get('id');
+      if (fromQuery) return fromQuery.trim();
+      const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
+      if (rawHash.startsWith('de=')) return rawHash.slice(3);
+      if (EXAMS.some(e => e.id === rawHash)) return rawHash;
+      return null;
+    }
+
+    function buildExamURL(examId) {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      if (examId) {
+        url.searchParams.set('de', examId);
+      } else {
+        url.searchParams.delete('de');
+        url.searchParams.delete('id');
+      }
+      return url.toString();
+    }
+
+    function syncURLWithExam(examId, replace = false) {
+      try {
+        const nextUrl = buildExamURL(examId);
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          if (replace) window.history.replaceState({ examId }, '', nextUrl);
+          else window.history.pushState({ examId }, '', nextUrl);
+        } else {
+          window.location.hash = examId ? `de=${examId}` : '';
+        }
+      } catch {}
+    }
+
+    function copyDirectExamLink(examIdOverride) {
+      const targetId = examIdOverride || (pendingExam && pendingExam.id) || (activeExam && activeExam.id);
+      if (!targetId) return;
+      const link = buildExamURL(targetId);
+      const ta = document.createElement('textarea');
+      ta.value = link;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Đã sao chép link đề: ?de=${targetId}`);
+      } catch {
+        showToast('Không thể sao chép tự động.');
+      }
+      document.body.removeChild(ta);
+    }
 
     // =========================================================================
     // HELPERS
@@ -817,8 +792,8 @@
       const btn = document.getElementById('modal-confirm-btn');
       btn.textContent = confirmText;
       btn.className = isDanger
-        ? 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition'
-        : 'px-5 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm shadow-sm transition';
+        ? 'px-5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm transition'
+        : 'px-5 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white font-bold text-sm transition';
       btn.onclick = () => {
         closeModal();
         onConfirm();
@@ -879,10 +854,12 @@
       renderHome();
     }
 
-    function goHome() {
+    function goHome(skipUrlPush = false) {
       stopTimer();
       activeExam = null;
       pendingExam = null;
+      document.title = 'Cổng Luyện Đề';
+      if (!skipUrlPush) syncURLWithExam(null);
       renderHome();
       showView('view-home');
     }
@@ -899,12 +876,12 @@
       const pct = totalExams ? Math.round((completedCount / totalExams) * 100) : 0;
 
       document.getElementById('stat-completed').textContent = completedCount;
-      document.getElementById('stat-total-exams').textContent = `/ ${totalExams} đề`;
+      document.getElementById('stat-total-exams').textContent = `/ ${totalExams}`;
       document.getElementById('stat-attempts').textContent = history.length;
       document.getElementById('stat-percent').textContent = `${pct}%`;
       document.getElementById('stat-bar').style.width = `${pct}%`;
 
-      const rankEl = document.getElementById('hero-rank-badge');
+      const statusPill = document.getElementById('hero-status-pill');
       if (history.length > 0) {
         const scores = history.map(h => h.score10);
         const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
@@ -912,17 +889,17 @@
         document.getElementById('stat-avg').textContent = fmtScore(avg);
         document.getElementById('stat-best').textContent = fmtScore(best);
 
-        if (avg >= 9) rankEl.textContent = 'Phong độ Xuất sắc 🏆';
-        else if (avg >= 8) rankEl.textContent = 'Phong độ Giỏi 🌟';
-        else if (avg >= 6.5) rankEl.textContent = 'Đang tiến bộ tốt 👍';
-        else rankEl.textContent = 'Cố gắng luyện thêm 💪';
+        if (avg >= 9) statusPill.textContent = 'Xuất sắc';
+        else if (avg >= 8) statusPill.textContent = 'Giỏi';
+        else if (avg >= 6.5) statusPill.textContent = 'Khá';
+        else statusPill.textContent = 'Đang rèn luyện';
       } else {
         document.getElementById('stat-avg').textContent = '—';
         document.getElementById('stat-best').textContent = '—';
-        rankEl.textContent = 'Chưa có lượt nộp';
+        statusPill.textContent = 'Chưa có lượt nộp';
       }
 
-      // Dynamic Subject Filter Bar
+      // Subject Filter Bar
       const subjects = Array.from(new Set(EXAMS.map(e => e.subject || 'Tổng hợp')));
       const filterBar = document.getElementById('subject-filter-bar');
       const pills = [
@@ -936,10 +913,10 @@
         const active = selectedSubject === p.key;
         return `
           <button onclick="setSubjectFilter('${p.key.replace(/'/g, "\\'")}')"
-            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition ${
               active
-                ? 'bg-ink text-white border-ink shadow-xs'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-ink'
+                ? 'bg-obsidian text-white border-obsidian'
+                : 'bg-white text-stone-600 border-stonehair hover:border-stone-400 hover:text-obsidian'
             }">
             ${p.label}
           </button>
@@ -952,26 +929,7 @@
         ? EXAMS
         : EXAMS.filter(e => (e.subject || 'Tổng hợp') === selectedSubject);
 
-      const accentStyles = {
-        blue: {
-          bar: 'from-cobalt-600 to-sky-500',
-          badge: 'bg-cobalt-50 text-cobalt-700 border-cobalt-100',
-          btn: 'bg-cobalt-600 hover:bg-cobalt-700 text-white shadow-cobalt-600/20'
-        },
-        orange: {
-          bar: 'from-fpt-500 to-amber-500',
-          badge: 'bg-fpt-50 text-fpt-600 border-fpt-100',
-          btn: 'bg-ink hover:bg-cobalt-700 text-white shadow-slate-900/20'
-        },
-        emerald: {
-          bar: 'from-emerald-600 to-teal-500',
-          badge: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-          btn: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
-        }
-      };
-
       grid.innerHTML = filteredExams.map(exam => {
-        const st = accentStyles[exam.accent] || accentStyles.blue;
         const attempts = history.filter(h => h.examId === exam.id);
         const bestAttempt = attempts.length
           ? attempts.reduce((max, cur) => (cur.score10 > max.score10 ? cur : max), attempts[0])
@@ -979,51 +937,50 @@
         const totalQ = exam.part1.length + exam.part2.length + exam.part3.length;
 
         return `
-          <article class="card-elevated rounded-3xl overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="h-1.5 bg-gradient-to-r ${st.bar}"></div>
-              <div class="p-6 space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider border ${st.badge}">
-                    ${exam.subject || 'Tổng hợp'} • ${exam.code}
-                  </span>
-                  ${bestAttempt
-                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">Cao nhất: ${fmtScore(bestAttempt.score10)}đ</span>`
-                    : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 whitespace-nowrap">Chưa làm</span>`
-                  }
-                </div>
+          <article class="studio-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-pine-50 text-pine-800 border border-pine-200">
+                  ${exam.subject || 'Tổng hợp'} • ${exam.code}
+                </span>
+                ${bestAttempt
+                  ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">Cao nhất: ${fmtScore(bestAttempt.score10)}đ</span>`
+                  : `<span class="font-mono text-[11px] font-semibold text-stone-400">?de=${exam.id}</span>`
+                }
+              </div>
 
-                <div>
-                  <h3 class="font-display text-lg font-extrabold text-ink leading-snug">${exam.title}</h3>
-                  <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">${exam.subtitle}</p>
-                </div>
+              <div>
+                <h3 class="font-display text-lg font-extrabold text-obsidian leading-snug">${exam.title}</h3>
+                <p class="text-xs sm:text-sm text-stone-500 mt-1.5 leading-relaxed">${exam.subtitle}</p>
+              </div>
 
-                <div class="grid grid-cols-3 gap-2 pt-1 text-center">
-                  <div class="bg-slate-50 border border-slate-100 rounded-xl py-2 px-1">
-                    <div class="font-mono text-sm font-extrabold text-ink">${exam.durationMinutes}p</div>
-                    <div class="text-[10px] font-semibold text-slate-500 uppercase">Thời gian</div>
-                  </div>
-                  <div class="bg-slate-50 border border-slate-100 rounded-xl py-2 px-1">
-                    <div class="font-mono text-sm font-extrabold text-ink">${totalQ} câu</div>
-                    <div class="text-[10px] font-semibold text-slate-500 uppercase">Số lượng</div>
-                  </div>
-                  <div class="bg-slate-50 border border-slate-100 rounded-xl py-2 px-1">
-                    <div class="font-mono text-sm font-extrabold text-ink">${exam.maxScore},0đ</div>
-                    <div class="text-[10px] font-semibold text-slate-500 uppercase">Thang điểm</div>
-                  </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-paper border border-stonehair rounded-xl py-2 px-1">
+                  <div class="font-mono text-sm font-extrabold text-obsidian">${exam.durationMinutes}p</div>
+                  <div class="text-[10px] font-semibold text-stone-500 uppercase">Thời gian</div>
                 </div>
-
-                <div class="flex flex-wrap gap-1.5">
-                  ${exam.tags.map(t => `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">#${t}</span>`).join('')}
+                <div class="bg-paper border border-stonehair rounded-xl py-2 px-1">
+                  <div class="font-mono text-sm font-extrabold text-obsidian">${totalQ} câu</div>
+                  <div class="text-[10px] font-semibold text-stone-500 uppercase">Số câu</div>
+                </div>
+                <div class="bg-paper border border-stonehair rounded-xl py-2 px-1">
+                  <div class="font-mono text-sm font-extrabold text-obsidian">${exam.maxScore},0đ</div>
+                  <div class="text-[10px] font-semibold text-stone-500 uppercase">Thang điểm</div>
                 </div>
               </div>
             </div>
 
-            <div class="px-6 pb-6 pt-2">
+            <div class="flex items-center gap-2 pt-2">
               <button onclick="openLobby('${exam.id}')"
-                class="w-full py-3 rounded-2xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2 ${st.btn}">
-                <span>${bestAttempt ? 'Vào phòng chờ làm lại' : 'Vào phòng chờ thi'}</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                class="flex-1 py-2.5 px-4 rounded-xl bg-obsidian hover:bg-pine-800 text-white font-bold text-sm transition flex items-center justify-center gap-1.5">
+                <span>${bestAttempt ? 'Làm lại đề' : 'Vào phòng chờ'}</span>
+                <span>→</span>
+              </button>
+              <button onclick="copyDirectExamLink('${exam.id}')" title="Sao chép link trực tiếp (?de=${exam.id})"
+                class="p-2.5 rounded-xl border border-stone-200 bg-white hover:bg-pine-50 hover:border-pine-300 text-stone-600 hover:text-pine-800 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                </svg>
               </button>
             </div>
           </article>
@@ -1036,14 +993,9 @@
       if (history.length === 0) {
         clearBtn.classList.add('hidden');
         histContainer.innerHTML = `
-          <div class="p-8 sm:p-10 text-center space-y-2">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-              </svg>
-            </div>
-            <p class="font-bold text-slate-700 text-sm sm:text-base">Chưa có lượt nộp bài nào</p>
-            <p class="text-xs sm:text-sm text-slate-500">Chọn một đề phía trên để vào phòng chờ làm bài. Điểm thật sau khi nộp sẽ được lưu tự động tại đây.</p>
+          <div class="p-8 sm:p-10 text-center space-y-1.5">
+            <p class="font-bold text-stone-700 text-sm sm:text-base">Chưa có lượt nộp bài nào</p>
+            <p class="text-xs sm:text-sm text-stone-500">Chọn một đề phía trên để bắt đầu làm bài. Kết quả thật sau khi nộp sẽ được lưu tự động tại đây.</p>
           </div>
         `;
       } else {
@@ -1052,7 +1004,7 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                <tr class="bg-paper border-b border-stonehair text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
                   <th class="py-3.5 px-5">Đề luyện</th>
                   <th class="py-3.5 px-4">Thời điểm nộp</th>
                   <th class="py-3.5 px-4 text-center">Thời gian làm</th>
@@ -1060,15 +1012,15 @@
                   <th class="py-3.5 px-5 text-right">Tổng điểm</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 text-sm">
+              <tbody class="divide-y divide-stone-100 text-sm">
                 ${history.map(h => {
-                  const scoreColor = h.score10 >= 8 ? 'bg-emerald-100 text-emerald-800' : (h.score10 >= 6.5 ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800');
+                  const scoreColor = h.score10 >= 8 ? 'bg-emerald-100 text-emerald-800' : (h.score10 >= 6.5 ? 'bg-pine-100 text-pine-900' : 'bg-amberwarm-100 text-amberwarm-700');
                   return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                      <td class="py-3.5 px-5 font-bold text-ink">${h.examTitle}</td>
-                      <td class="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap">${h.dateStr}</td>
-                      <td class="py-3.5 px-4 text-center font-mono text-xs font-semibold text-slate-600 whitespace-nowrap">${h.timeUsedStr}</td>
-                      <td class="py-3.5 px-4 text-center font-mono text-xs text-slate-600 whitespace-nowrap">
+                    <tr class="hover:bg-paper/60 transition">
+                      <td class="py-3.5 px-5 font-bold text-obsidian">${h.examTitle}</td>
+                      <td class="py-3.5 px-4 text-xs text-stone-500 whitespace-nowrap">${h.dateStr}</td>
+                      <td class="py-3.5 px-4 text-center font-mono text-xs font-semibold text-stone-600 whitespace-nowrap">${h.timeUsedStr}</td>
+                      <td class="py-3.5 px-4 text-center font-mono text-xs text-stone-600 whitespace-nowrap">
                         ${fmtScore(h.s1)} / ${fmtScore(h.s2)}${h.hasP3 ? ' / ' + fmtScore(h.s3) : ''}
                       </td>
                       <td class="py-3.5 px-5 text-right whitespace-nowrap">
@@ -1087,46 +1039,47 @@
     }
 
     // =========================================================================
-    // PRE-EXAM WAITING ROOM (TRANG CHỜ TRƯỚC KHI VÀO LÀM BÀI)
+    // PRE-EXAM WAITING ROOM (TRANG CHỜ — DUY NHẤT CÓ 2 LOGO + TÊN MẶC ĐỊNH)
     // =========================================================================
-    function openLobby(examId) {
+    function openLobby(examId, skipUrlPush = false) {
       const exam = EXAMS.find(e => e.id === examId);
       if (!exam) return;
       stopTimer();
       pendingExam = exam;
+      document.title = `${exam.shortTitle} • Cổng Luyện Đề`;
+      if (!skipUrlPush) syncURLWithExam(exam.id);
 
       const totalQ = exam.part1.length + exam.part2.length + exam.part3.length;
+      document.getElementById('lobby-url-chip').textContent = `?de=${exam.id}`;
       document.getElementById('lobby-badge').textContent = `PHÒNG CHỜ THI • ${exam.subject || 'TỔNG HỢP'} • ${exam.code}`;
       document.getElementById('lobby-title').textContent = exam.title;
       document.getElementById('lobby-subtitle').textContent = exam.subtitle;
       document.getElementById('lobby-duration').textContent = exam.durationMinutes;
       document.getElementById('lobby-total-q').textContent = totalQ;
       document.getElementById('lobby-max-score').textContent = `${exam.maxScore},0`;
-      document.getElementById('lobby-candidate-input').value = candidateName || 'Minh Thông';
+      document.getElementById('lobby-candidate-input').value = candidateName || DEFAULT_CANDIDATE_NAME;
 
-      // Build real structure breakdown
       const rows = [];
       if (exam.part1.length > 0) {
         const pts = (exam.part1.length * 0.25).toFixed(1).replace('.', ',');
-        rows.push(`<div class="flex items-center justify-between gap-2"><span>• <strong>Phần I:</strong> Trắc nghiệm 4 lựa chọn (${exam.part1.length} câu)</span><span class="font-mono font-extrabold text-cobalt-800 whitespace-nowrap">${pts} điểm</span></div>`);
+        rows.push(`<div class="flex items-center justify-between gap-2"><span>• <strong>Phần I:</strong> Trắc nghiệm 4 lựa chọn (${exam.part1.length} câu)</span><span class="font-mono font-extrabold text-pine-900 whitespace-nowrap">${pts} điểm</span></div>`);
       }
       if (exam.part2.length > 0) {
         const pts = (exam.part2.length * 1.0).toFixed(1).replace('.', ',');
-        rows.push(`<div class="flex items-center justify-between gap-2"><span>• <strong>Phần II:</strong> Trắc nghiệm Đúng / Sai (${exam.part2.length} câu • ${exam.part2.length * 4} ý)</span><span class="font-mono font-extrabold text-indigo-800 whitespace-nowrap">${pts} điểm</span></div>`);
+        rows.push(`<div class="flex items-center justify-between gap-2"><span>• <strong>Phần II:</strong> Trắc nghiệm Đúng / Sai (${exam.part2.length} câu • ${exam.part2.length * 4} ý)</span><span class="font-mono font-extrabold text-pine-900 whitespace-nowrap">${pts} điểm</span></div>`);
       }
       if (exam.part3.length > 0) {
         const pts = (exam.part3.length * 0.5).toFixed(1).replace('.', ',');
-        rows.push(`<div class="flex items-center justify-between gap-2"><span>• <strong>Phần III:</strong> Trắc nghiệm trả lời ngắn (${exam.part3.length} câu)</span><span class="font-mono font-extrabold text-emerald-800 whitespace-nowrap">${pts} điểm</span></div>`);
+        rows.push(`<div class="flex items-center justify-between gap-2"><span>• <strong>Phần III:</strong> Trắc nghiệm trả lời ngắn (${exam.part3.length} câu)</span><span class="font-mono font-extrabold text-pine-900 whitespace-nowrap">${pts} điểm</span></div>`);
       }
       document.getElementById('lobby-structure').innerHTML = rows.join('');
 
-      // Real past attempts for this exam (only shown if real history exists)
       const prevEl = document.getElementById('lobby-prev-record');
       const attempts = getHistory().filter(h => h.examId === exam.id);
       if (attempts.length > 0) {
         const best = attempts.reduce((m, c) => (c.score10 > m.score10 ? c : m), attempts[0]);
         prevEl.innerHTML = `
-          <span>Bạn đã làm đề này <strong>${attempts.length} lần</strong>.</span>
+          <span>Đã hoàn thành đề này <strong>${attempts.length} lần</strong>.</span>
           <span class="font-mono font-extrabold whitespace-nowrap">Cao nhất: ${fmtScore(best.rawScore)} / ${best.maxScore},00</span>
         `;
         prevEl.classList.remove('hidden');
@@ -1140,7 +1093,7 @@
     function startExamFromLobby() {
       if (!pendingExam) return;
       const inputVal = document.getElementById('lobby-candidate-input').value.trim();
-      candidateName = inputVal || 'Minh Thông';
+      candidateName = inputVal || DEFAULT_CANDIDATE_NAME;
       startExamSession(pendingExam);
     }
 
@@ -1162,8 +1115,9 @@
       isPaused = false;
       viewMode = 'focus';
 
+      document.getElementById('exam-header-code').textContent = activeExam.code;
       document.getElementById('exam-header-title').textContent = activeExam.shortTitle;
-      document.getElementById('exam-header-sub').textContent = `Thí sinh: ${candidateName} • ${flatQuestions.length} câu (${activeExam.durationMinutes} phút)`;
+      document.getElementById('exam-header-sub').textContent = `${activeExam.subject || 'Tổng hợp'} • ${flatQuestions.length} câu (${activeExam.durationMinutes} phút)`;
       document.getElementById('btn-pause-timer').textContent = 'Tạm dừng';
 
       setExamViewMode('focus');
@@ -1178,7 +1132,7 @@
 
     function confirmExitToHome() {
       openModal(
-        'Quay về Trang chủ?',
+        'Rời khỏi phòng thi?',
         'Bài làm hiện tại chưa được nộp. Nếu thoát ra bây giờ, các câu vừa chọn sẽ không được chấm điểm.',
         'Về Trang chủ',
         () => goHome(),
@@ -1219,11 +1173,11 @@
       const pill = document.getElementById('exam-timer-pill');
       text.textContent = fmtTime(remainingSec);
       if (remainingSec <= 300) {
-        pill.className = 'flex items-center gap-1.5 bg-rose-50 border border-rose-300 px-2.5 sm:px-3.5 py-1.5 rounded-xl animate-pulse whitespace-nowrap';
+        pill.className = 'flex items-center gap-1.5 bg-rose-50 border border-rose-300 px-3 py-1.5 rounded-lg animate-pulse whitespace-nowrap';
         text.className = 'font-mono font-extrabold text-sm sm:text-base text-rose-700 tabular-nums';
       } else {
-        pill.className = 'flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 sm:px-3.5 py-1.5 rounded-xl whitespace-nowrap';
-        text.className = 'font-mono font-extrabold text-sm sm:text-base text-amber-800 tabular-nums';
+        pill.className = 'flex items-center gap-1.5 bg-amberwarm-50 border border-amberwarm-100 px-3 py-1.5 rounded-lg whitespace-nowrap';
+        text.className = 'font-mono font-extrabold text-sm sm:text-base text-amberwarm-700 tabular-nums';
       }
     }
 
@@ -1235,14 +1189,14 @@
       const allBox = document.getElementById('exam-all-container');
 
       if (mode === 'focus') {
-        focusBtn.className = 'px-3 py-1 rounded-lg bg-white text-ink shadow-xs transition';
-        allBtn.className = 'px-3 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition';
+        focusBtn.className = 'px-3 py-1 rounded-md bg-white text-obsidian shadow-xs transition';
+        allBtn.className = 'px-3 py-1 rounded-md text-stone-500 hover:text-obsidian transition';
         focusBox.classList.remove('hidden');
         allBox.classList.add('hidden');
         renderFocusQuestion();
       } else {
-        allBtn.className = 'px-3 py-1 rounded-lg bg-white text-ink shadow-xs transition';
-        focusBtn.className = 'px-3 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition';
+        allBtn.className = 'px-3 py-1 rounded-md bg-white text-obsidian shadow-xs transition';
+        focusBtn.className = 'px-3 py-1 rounded-md text-stone-500 hover:text-obsidian transition';
         focusBox.classList.add('hidden');
         allBox.classList.remove('hidden');
         renderAllQuestionsView();
@@ -1267,13 +1221,13 @@
       if (item.part === 1) {
         const chosen = userAnswers.p1[q.id] || '';
         return `
-          <div class="text-ink font-medium leading-relaxed mb-5">${q.text}</div>
+          <div class="text-obsidian font-medium leading-relaxed mb-5">${q.text}</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${['A', 'B', 'C', 'D'].map(opt => `
               <button type="button" onclick="selectP1(${q.id}, '${opt}')"
-                class="opt-card text-left flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-white hover:border-cobalt-400 hover:bg-cobalt-50/40 ${chosen === opt ? 'selected' : ''}">
-                <span class="opt-letter w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-xs font-extrabold text-slate-600 shrink-0 mt-0.5">${opt}</span>
-                <span class="text-slate-800 pt-0.5">${q.options[opt]}</span>
+                class="opt-card text-left flex items-start gap-3 p-4 rounded-xl border border-stonehair bg-white hover:border-pine-600 hover:bg-pine-50/40 ${chosen === opt ? 'selected' : ''}">
+                <span class="opt-letter w-7 h-7 rounded-full border border-stone-300 flex items-center justify-center text-xs font-extrabold text-stone-600 shrink-0 mt-0.5">${opt}</span>
+                <span class="text-stone-800 pt-0.5">${q.options[opt]}</span>
               </button>
             `).join('')}
           </div>
@@ -1282,22 +1236,22 @@
       if (item.part === 2) {
         const chosenObj = userAnswers.p2[q.id] || {};
         return `
-          <div class="text-ink font-medium leading-relaxed mb-5">${q.stem}</div>
+          <div class="text-obsidian font-medium leading-relaxed mb-5">${q.stem}</div>
           <div class="space-y-3">
             ${q.items.map(sub => {
               const val = chosenObj[sub.key];
               return `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/90">
-                  <div class="flex-1 text-slate-800 leading-relaxed">
-                    <span class="font-extrabold text-indigo-700 mr-1.5">${sub.key})</span>${sub.text}
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-paper border border-stonehair">
+                  <div class="flex-1 text-stone-800 leading-relaxed">
+                    <span class="font-extrabold text-pine-800 mr-1.5">${sub.key})</span>${sub.text}
                   </div>
                   <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
                     <button type="button" onclick="selectP2(${q.id}, '${sub.key}', true)"
-                      class="tf-pill w-[74px] py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold hover:border-emerald-500 ${val === true ? 'active-true' : ''}">
+                      class="tf-pill w-[72px] py-2 rounded-lg border border-stone-300 bg-white text-stone-700 text-xs font-extrabold hover:border-pine-600 ${val === true ? 'active-true' : ''}">
                       Đúng
                     </button>
                     <button type="button" onclick="selectP2(${q.id}, '${sub.key}', false)"
-                      class="tf-pill w-[74px] py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold hover:border-rose-500 ${val === false ? 'active-false' : ''}">
+                      class="tf-pill w-[72px] py-2 rounded-lg border border-stone-300 bg-white text-stone-700 text-xs font-extrabold hover:border-rose-600 ${val === false ? 'active-false' : ''}">
                       Sai
                     </button>
                   </div>
@@ -1309,15 +1263,15 @@
       }
       const curVal = userAnswers.p3[q.id] || '';
       return `
-        <div class="text-ink font-medium leading-relaxed mb-5">${q.text}</div>
-        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-2.5">
-          <label class="block text-xs sm:text-sm font-extrabold text-emerald-900">
+        <div class="text-obsidian font-medium leading-relaxed mb-5">${q.text}</div>
+        <div class="bg-pine-50/70 border border-pine-200 rounded-xl p-5 space-y-2.5">
+          <label class="block text-xs sm:text-sm font-extrabold text-pine-900">
             Nhập đáp số của bạn (hỗ trợ dấu âm, dấu phẩy hoặc dấu chấm):
           </label>
           <input type="text" inputmode="decimal" value="${curVal.replace(/"/g, '&quot;')}"
             oninput="inputP3(${q.id}, this.value)"
             placeholder="Nhập kết quả..."
-            class="w-full sm:w-72 px-4 py-3 rounded-xl border-2 border-emerald-300 focus:border-emerald-600 focus:outline-none bg-white font-mono text-lg font-extrabold text-ink" />
+            class="w-full sm:w-72 px-4 py-3 rounded-xl border-2 border-pine-200 focus:border-pine-700 focus:outline-none bg-white font-mono text-lg font-extrabold text-obsidian" />
         </div>
       `;
     }
@@ -1329,13 +1283,13 @@
       const badge = document.getElementById('q-badge');
       if (item.part === 1) {
         badge.textContent = 'PHẦN I • TRẮC NGHIỆM (0,25đ)';
-        badge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold bg-cobalt-100 text-cobalt-800';
+        badge.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold bg-pine-50 text-pine-800 border border-pine-200';
       } else if (item.part === 2) {
         badge.textContent = 'PHẦN II • ĐÚNG / SAI (1,0đ)';
-        badge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-800';
+        badge.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-100';
       } else {
         badge.textContent = 'PHẦN III • TRẢ LỜI NGẮN (0,5đ)';
-        badge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800';
+        badge.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold bg-stone-100 text-obsidian border border-stone-300';
       }
 
       document.getElementById('q-title').textContent = `Câu ${item.data.id}`;
@@ -1343,11 +1297,11 @@
       const flagBtn = document.getElementById('q-flag-btn');
       const flagLbl = document.getElementById('q-flag-label');
       if (flaggedSet.has(currentIdx)) {
-        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-500 bg-amber-100 text-xs font-extrabold text-amber-900 transition';
-        flagLbl.textContent = 'Đã đánh dấu';
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500 bg-amber-100 text-xs font-extrabold text-amber-900 transition';
+        flagLbl.textContent = '★ Đã đánh dấu';
       } else {
-        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-amber-50 hover:border-amber-400 text-xs font-bold text-slate-600 transition';
-        flagLbl.textContent = 'Đánh dấu xem lại';
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-amberwarm-50 hover:border-amberwarm-500 text-xs font-bold text-stone-600 transition';
+        flagLbl.textContent = '☆ Đánh dấu xem lại';
       }
 
       const content = document.getElementById('q-content');
@@ -1362,9 +1316,9 @@
     function renderAllQuestionsView() {
       const container = document.getElementById('exam-all-container');
       const sections = [
-        { part: 1, label: 'PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN', badgeCls: 'bg-cobalt-600 text-white' },
-        { part: 2, label: 'PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI', badgeCls: 'bg-indigo-600 text-white' },
-        { part: 3, label: 'PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN', badgeCls: 'bg-emerald-600 text-white' }
+        { part: 1, label: 'PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN', badgeCls: 'bg-pine-700 text-white' },
+        { part: 2, label: 'PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI', badgeCls: 'bg-amberwarm-600 text-white' },
+        { part: 3, label: 'PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN', badgeCls: 'bg-obsidian text-white' }
       ];
 
       let html = '';
@@ -1373,14 +1327,12 @@
         if (items.length === 0) return;
         html += `
           <div class="space-y-4">
-            <div class="flex items-center gap-2.5">
-              <span class="px-3 py-1 rounded-lg text-xs font-extrabold ${sec.badgeCls}">${sec.label}</span>
-            </div>
+            <span class="inline-block px-3 py-1 rounded-md text-xs font-extrabold ${sec.badgeCls}">${sec.label}</span>
             ${items.map(it => `
-              <article id="all-q-${it.idx}" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
-                  <span class="font-display font-extrabold text-cobalt-700 text-base">Câu ${it.data.id}</span>
-                  <button onclick="toggleFlagAt(${it.idx})" class="text-xs font-bold px-2.5 py-1 rounded-lg border ${flaggedSet.has(it.idx) ? 'bg-amber-100 border-amber-400 text-amber-900' : 'border-slate-200 text-slate-500 hover:bg-amber-50'}">
+              <article id="all-q-${it.idx}" class="bg-white rounded-2xl border border-stonehair shadow-xs p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-stone-100">
+                  <span class="font-display font-extrabold text-pine-800 text-base">Câu ${it.data.id}</span>
+                  <button onclick="toggleFlagAt(${it.idx})" class="text-xs font-bold px-2.5 py-1 rounded-lg border ${flaggedSet.has(it.idx) ? 'bg-amber-100 border-amber-400 text-amber-900' : 'border-stone-200 text-stone-500 hover:bg-amberwarm-50'}">
                     ${flaggedSet.has(it.idx) ? '★ Đã đánh dấu' : '☆ Xem lại'}
                   </button>
                 </div>
@@ -1415,18 +1367,18 @@
         if (items.length === 0) return '';
         return `
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-2">${g.label}</p>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-stone-500 mb-2">${g.label}</p>
             <div class="grid ${g.cols} gap-1.5">
               ${items.map(it => {
                 const done = isQuestionAnswered(it.idx);
                 const flagged = flaggedSet.has(it.idx);
                 const active = viewMode === 'focus' && it.idx === currentIdx;
-                let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
-                if (done) cls = 'bg-cobalt-600 text-white border-cobalt-700';
-                if (flagged) cls = 'bg-amber-400 text-slate-900 border-amber-500';
+                let cls = 'bg-paper text-stone-700 border-stonehair hover:bg-stone-200/70';
+                if (done) cls = 'bg-pine-700 text-white border-pine-800';
+                if (flagged) cls = 'bg-amber-400 text-obsidian border-amber-500';
                 if (active) cls += ' nav-btn-active';
                 const lbl = it.part === 2 ? `C${it.data.id}` : it.data.id;
-                return `<button onclick="jumpToQuestion(${it.idx})" class="h-9 rounded-xl border text-xs font-extrabold transition ${cls}">${lbl}</button>`;
+                return `<button onclick="jumpToQuestion(${it.idx})" class="h-9 rounded-lg border text-xs font-extrabold transition ${cls}">${lbl}</button>`;
               }).join('')}
             </div>
           </div>
@@ -1587,7 +1539,6 @@
       const r = lastResult;
       if (!r) return;
 
-      document.getElementById('res-header-candidate').textContent = `Kết Quả Chấm Điểm • ${r.candidate}`;
       document.getElementById('res-candidate-name').textContent = r.candidate;
       document.getElementById('res-exam-code').textContent = r.examCode;
       document.getElementById('res-exam-title').textContent = r.examTitle;
@@ -1605,17 +1556,17 @@
 
       const rankPill = document.getElementById('res-rank-pill');
       if (r.score10 >= 9) {
-        rankPill.textContent = 'Xuất sắc 🏆';
-        rankPill.className = 'px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold text-center whitespace-nowrap';
+        rankPill.textContent = 'Xuất sắc';
+        rankPill.className = 'px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold text-center whitespace-nowrap';
       } else if (r.score10 >= 8) {
-        rankPill.textContent = 'Giỏi 🌟';
-        rankPill.className = 'px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold text-center whitespace-nowrap';
+        rankPill.textContent = 'Giỏi';
+        rankPill.className = 'px-3 py-1 rounded-full bg-pine-600 text-white text-xs font-extrabold text-center whitespace-nowrap';
       } else if (r.score10 >= 6.5) {
-        rankPill.textContent = 'Khá 👍';
-        rankPill.className = 'px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold text-center whitespace-nowrap';
+        rankPill.textContent = 'Khá';
+        rankPill.className = 'px-3 py-1 rounded-full bg-amber-500 text-obsidian text-xs font-extrabold text-center whitespace-nowrap';
       } else {
-        rankPill.textContent = 'Cần ôn thêm 💪';
-        rankPill.className = 'px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold text-center whitespace-nowrap';
+        rankPill.textContent = 'Cần ôn thêm';
+        rankPill.className = 'px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold text-center whitespace-nowrap';
       }
 
       const fullCorrectCount = r.p1Correct + r.p2FullCorrect + r.p3Correct;
@@ -1624,38 +1575,38 @@
 
       const bGrid = document.getElementById('res-breakdown-grid');
       let bHtml = `
-        <div class="rounded-2xl bg-cobalt-50/70 border border-cobalt-100 p-4">
-          <div class="text-xs font-bold text-cobalt-700 uppercase">Phần I • Trắc nghiệm</div>
+        <div class="rounded-2xl bg-pine-50/70 border border-pine-200 p-4">
+          <div class="text-xs font-bold text-pine-800 uppercase">Phần I • Trắc nghiệm</div>
           <div class="mt-1 flex items-baseline justify-between">
-            <span class="font-mono text-2xl font-extrabold text-cobalt-900">${fmtScore(r.s1)}đ</span>
-            <span class="text-xs font-bold text-cobalt-700">${r.p1Correct}/${r.p1Total} câu đúng</span>
+            <span class="font-mono text-2xl font-extrabold text-pine-900">${fmtScore(r.s1)}đ</span>
+            <span class="text-xs font-bold text-pine-800">${r.p1Correct}/${r.p1Total} câu đúng</span>
           </div>
         </div>
-        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4">
-          <div class="text-xs font-bold text-indigo-700 uppercase">Phần II • Đúng / Sai</div>
+        <div class="rounded-2xl bg-amberwarm-50/70 border border-amberwarm-100 p-4">
+          <div class="text-xs font-bold text-amberwarm-700 uppercase">Phần II • Đúng / Sai</div>
           <div class="mt-1 flex items-baseline justify-between">
-            <span class="font-mono text-2xl font-extrabold text-indigo-900">${fmtScore(r.s2)}đ</span>
-            <span class="text-xs font-bold text-indigo-700">${r.p2SubCorrect}/${r.p2SubTotal} ý đúng</span>
+            <span class="font-mono text-2xl font-extrabold text-obsidian">${fmtScore(r.s2)}đ</span>
+            <span class="text-xs font-bold text-amberwarm-700">${r.p2SubCorrect}/${r.p2SubTotal} ý đúng</span>
           </div>
         </div>
       `;
       if (r.hasP3) {
         bHtml += `
-          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-100 p-4">
-            <div class="text-xs font-bold text-emerald-700 uppercase">Phần III • Trả lời ngắn</div>
+          <div class="rounded-2xl bg-paper border border-stonehair p-4">
+            <div class="text-xs font-bold text-stone-600 uppercase">Phần III • Trả lời ngắn</div>
             <div class="mt-1 flex items-baseline justify-between">
-              <span class="font-mono text-2xl font-extrabold text-emerald-900">${fmtScore(r.s3)}đ</span>
-              <span class="text-xs font-bold text-emerald-700">${r.p3Correct}/${r.p3Total} câu đúng</span>
+              <span class="font-mono text-2xl font-extrabold text-obsidian">${fmtScore(r.s3)}đ</span>
+              <span class="text-xs font-bold text-stone-600">${r.p3Correct}/${r.p3Total} câu đúng</span>
             </div>
           </div>
         `;
       } else {
         bHtml += `
-          <div class="rounded-2xl bg-amber-50/70 border border-amber-100 p-4">
-            <div class="text-xs font-bold text-amber-800 uppercase">Quy đổi thang 10</div>
+          <div class="rounded-2xl bg-paper border border-stonehair p-4">
+            <div class="text-xs font-bold text-stone-600 uppercase">Quy đổi thang 10</div>
             <div class="mt-1 flex items-baseline justify-between">
-              <span class="font-mono text-2xl font-extrabold text-amber-900">${fmtScore(r.score10)}đ</span>
-              <span class="text-xs font-bold text-amber-700">Thang chuẩn 10,0</span>
+              <span class="font-mono text-2xl font-extrabold text-obsidian">${fmtScore(r.score10)}đ</span>
+              <span class="text-xs font-bold text-stone-600">Thang chuẩn 10,0</span>
             </div>
           </div>
         `;
@@ -1669,8 +1620,8 @@
       ['all', 'wrong', 'correct'].forEach(key => {
         const btn = document.getElementById(`filter-${key}`);
         btn.className = key === f
-          ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-ink text-white transition'
-          : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-white transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 transition';
       });
       renderReviewDetails();
     }
@@ -1684,7 +1635,7 @@
       });
 
       if (items.length === 0) {
-        list.innerHTML = `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-sm font-semibold text-slate-500">Không có câu hỏi nào trong mục lọc này.</div>`;
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-stonehair p-8 text-center text-sm font-semibold text-stone-500">Không có câu hỏi nào trong mục lọc này.</div>`;
         return;
       }
 
@@ -1694,15 +1645,15 @@
             ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">✓ Đúng (+0,25đ)</span>`
             : `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">✗ ${d.userAns ? 'Chọn ' + d.userAns : 'Chưa làm'} • Đáp án: ${d.q.answer}</span>`;
           return `
-            <article class="bg-white rounded-3xl border ${d.isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 space-y-4">
+            <article class="bg-white rounded-2xl border ${d.isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-display font-extrabold text-sm text-cobalt-700">PHẦN I • Câu ${d.q.id}</span>
+                <span class="font-display font-extrabold text-sm text-pine-800">PHẦN I • Câu ${d.q.id}</span>
                 ${badge}
               </div>
-              <div class="text-sm sm:text-base text-ink leading-relaxed">${d.q.text}</div>
+              <div class="text-sm sm:text-base text-obsidian leading-relaxed">${d.q.text}</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 ${['A', 'B', 'C', 'D'].map(opt => {
-                  let cls = 'border-slate-200 bg-slate-50/50 text-slate-700';
+                  let cls = 'border-stonehair bg-paper text-stone-700';
                   if (opt === d.q.answer) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
                   else if (opt === d.userAns && !d.isCorrect) cls = 'border-rose-400 bg-rose-50 text-rose-900';
                   return `
@@ -1713,38 +1664,38 @@
                   `;
                 }).join('')}
               </div>
-              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                <strong class="text-ink">Lời giải vắn tắt:</strong> ${d.q.explanation}
+              <div class="p-3.5 rounded-xl bg-paper border border-stonehair text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <strong class="text-obsidian">Lời giải vắn tắt:</strong> ${d.q.explanation}
               </div>
             </article>
           `;
         }
 
         if (d.part === 2) {
-          const badgeCls = d.rightCnt === 4 ? 'bg-emerald-100 text-emerald-800' : (d.rightCnt > 0 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+          const badgeCls = d.rightCnt === 4 ? 'bg-emerald-100 text-emerald-800' : (d.rightCnt > 0 ? 'bg-amberwarm-100 text-amberwarm-700' : 'bg-rose-100 text-rose-800');
           return `
-            <article class="bg-white rounded-3xl border ${d.rightCnt === 4 ? 'border-emerald-200' : 'border-indigo-200'} p-5 sm:p-6 space-y-4">
+            <article class="bg-white rounded-2xl border ${d.rightCnt === 4 ? 'border-emerald-200' : 'border-stonehair'} p-5 sm:p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-display font-extrabold text-sm text-indigo-700">PHẦN II • Câu ${d.q.id}</span>
+                <span class="font-display font-extrabold text-sm text-amberwarm-700">PHẦN II • Câu ${d.q.id}</span>
                 <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeCls}">Đúng ${d.rightCnt}/4 ý (+${fmtScore(d.earned)}đ)</span>
               </div>
-              <div class="text-sm sm:text-base text-ink leading-relaxed">${d.q.stem}</div>
+              <div class="text-sm sm:text-base text-obsidian leading-relaxed">${d.q.stem}</div>
               <div class="space-y-2.5">
                 ${d.subDetails.map(sd => {
                   const uTxt = sd.uVal === true ? 'Đúng' : (sd.uVal === false ? 'Sai' : 'Chưa chọn');
                   const cTxt = sd.sub.answer ? 'Đúng' : 'Sai';
                   return `
-                    <div class="p-3.5 rounded-2xl border ${sd.ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} space-y-1.5">
+                    <div class="p-3.5 rounded-xl border ${sd.ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} space-y-1.5">
                       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-                        <div><strong class="text-indigo-800">${sd.sub.key})</strong> ${sd.sub.text}</div>
+                        <div><strong class="text-pine-800">${sd.sub.key})</strong> ${sd.sub.text}</div>
                         <div class="flex items-center gap-2 shrink-0 text-xs font-extrabold">
-                          <span class="px-2 py-0.5 rounded-md ${sd.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                          <span class="px-2 py-0.5 rounded ${sd.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
                             ${sd.ok ? '✓' : '✗'} Chọn: ${uTxt}
                           </span>
-                          ${!sd.ok ? `<span class="px-2 py-0.5 rounded-md bg-ink text-white">Đáp án: ${cTxt}</span>` : ''}
+                          ${!sd.ok ? `<span class="px-2 py-0.5 rounded bg-obsidian text-white">Đáp án: ${cTxt}</span>` : ''}
                         </div>
                       </div>
-                      <div class="text-xs text-slate-600">${sd.sub.exp}</div>
+                      <div class="text-xs text-stone-600">${sd.sub.exp}</div>
                     </div>
                   `;
                 }).join('')}
@@ -1757,22 +1708,22 @@
           ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">✓ Đúng (+0,50đ)</span>`
           : `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">✗ Đáp án đúng: ${d.q.displayAnswer}</span>`;
         return `
-          <article class="bg-white rounded-3xl border ${d.isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 space-y-4">
+          <article class="bg-white rounded-2xl border ${d.isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-display font-extrabold text-sm text-emerald-700">PHẦN III • Câu ${d.q.id}</span>
+              <span class="font-display font-extrabold text-sm text-obsidian">PHẦN III • Câu ${d.q.id}</span>
               ${badge}
             </div>
-            <div class="text-sm sm:text-base text-ink leading-relaxed">${d.q.text}</div>
+            <div class="text-sm sm:text-base text-obsidian leading-relaxed">${d.q.text}</div>
             <div class="flex flex-wrap items-center gap-3 text-sm">
-              <span class="px-3 py-1.5 rounded-xl bg-slate-100 font-semibold text-slate-700">
+              <span class="px-3 py-1.5 rounded-lg bg-stone-100 font-semibold text-stone-700">
                 Bài làm: <strong class="font-mono ${d.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${d.userAns || '(Bỏ trống)'}</strong>
               </span>
-              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">
                 Đáp số chuẩn: <strong class="font-mono">${d.q.displayAnswer}</strong>
               </span>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <strong class="text-ink">Lời giải vắn tắt:</strong> ${d.q.explanation}
+            <div class="p-3.5 rounded-xl bg-paper border border-stonehair text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <strong class="text-obsidian">Lời giải vắn tắt:</strong> ${d.q.explanation}
             </div>
           </article>
         `;
@@ -1784,7 +1735,7 @@
     function copyResultSummary() {
       if (!lastResult) return;
       const r = lastResult;
-      const text = `KẾT QUẢ CỔNG LUYỆN ĐỀ – ${r.candidate.toUpperCase()}\nĐề: ${r.examTitle}\nTổng điểm: ${fmtScore(r.rawScore)} / ${r.maxScore},00${r.maxScore !== 10 ? ` (Quy đổi: ${fmtScore(r.score10)}/10)` : ''}\nPhần I: ${fmtScore(r.s1)}đ (${r.p1Correct}/${r.p1Total}) | Phần II: ${fmtScore(r.s2)}đ (${r.p2SubCorrect}/${r.p2SubTotal} ý)${r.hasP3 ? ` | Phần III: ${fmtScore(r.s3)}đ (${r.p3Correct}/${r.p3Total})` : ''}\nThời gian làm bài: ${r.timeUsedStr}`;
+      const text = `KẾT QUẢ CỔNG LUYỆN ĐỀ\nThí sinh: ${r.candidate}\nĐề: ${r.examTitle} (?de=${r.examId})\nTổng điểm: ${fmtScore(r.rawScore)} / ${r.maxScore},00${r.maxScore !== 10 ? ` (Quy đổi: ${fmtScore(r.score10)}/10)` : ''}\nPhần I: ${fmtScore(r.s1)}đ (${r.p1Correct}/${r.p1Total}) | Phần II: ${fmtScore(r.s2)}đ (${r.p2SubCorrect}/${r.p2SubTotal} ý)${r.hasP3 ? ` | Phần III: ${fmtScore(r.s3)}đ (${r.p3Correct}/${r.p3Total})` : ''}\nThời gian làm bài: ${r.timeUsedStr}`;
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -1800,6 +1751,19 @@
       document.body.removeChild(ta);
     }
 
+    // Browser Back/Forward support for GitHub Pages ?de=<id>
+    function handleRouteFromURL() {
+      const examId = getExamIdFromURL();
+      if (examId && EXAMS.some(e => e.id === examId)) {
+        openLobby(examId, true);
+      } else {
+        goHome(true);
+      }
+    }
+
+    window.addEventListener('popstate', handleRouteFromURL);
+    window.addEventListener('hashchange', handleRouteFromURL);
+
     document.addEventListener('keydown', (e) => {
       if (!activeExam || document.getElementById('view-exam').classList.contains('hidden')) return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
@@ -1810,12 +1774,7 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderHome();
-      const params = new URLSearchParams(window.location.search);
-      const autoExam = params.get('de');
-      if (autoExam && EXAMS.some(e => e.id === autoExam)) {
-        openLobby(autoExam);
-      }
+      handleRouteFromURL();
     });
   </script>
 </body>
