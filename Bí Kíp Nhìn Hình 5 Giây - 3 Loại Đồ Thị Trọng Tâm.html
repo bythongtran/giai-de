@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bí Kíp "Nhìn Hình 5 Giây" - 3 Loại Đồ Thị Trọng Tâm</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* SVG highlight pulse animation */
+    @keyframes svgPulse {
+      0%, 100% { r: 7; opacity: 1; }
+      50% { r: 12; opacity: 0.45; }
+    }
+    .pulse-ring {
+      animation: svgPulse 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .animate-dash {
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    .step-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .step-card.active {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+      box-shadow: 0 4px 14px -2px rgba(79, 70, 229, 0.16);
+    }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm shrink-0 transition">← Trang chủ</a>
+          <div class="flex items-center gap-1.5 bg-white border border-slate-200 px-2 py-1 rounded-xl shrink-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10"
+                 alt="Logo Sở GD&ĐT" class="h-6 sm:h-7 w-auto object-contain rounded"
+                 onerror="this.onerror=null;this.src='https://placehold.co/56x28/ffffff/1e3a8a?text=SGD';" />
+            <div class="h-4 w-px bg-slate-200"></div>
+            <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp"
+                 alt="Logo FPT School" class="h-6 sm:h-7 w-auto object-contain rounded"
+                 onerror="this.onerror=null;this.src='https://placehold.co/64x28/ffffff/f97316?text=FPT';" />
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              BÍ KÍP <span class="text-indigo-600">"NHÌN HÌNH 5 GIÂY"</span> CHO 3 LOẠI ĐỒ THỊ TRỌNG TÂM
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Trực quan hóa đồ thị Toán THPT &amp; Luyện phản xạ nhận diện siêu tốc
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick badge -->
+        <div class="hidden lg:flex items-center gap-2 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          Bấm hoặc di chuột vào từng bước để soi trực tiếp trên đồ thị
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-3.5 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" id="main-tabs" role="tablist">
+        <button data-tab="cubic" class="tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-sm">
+          <span class="w-5 h-5 rounded-md bg-white/20 flex items-center justify-center text-xs font-bold">1</span>
+          <span>Hàm bậc 3</span>
+        </button>
+        <button data-tab="rat11" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span class="w-5 h-5 rounded-md bg-slate-200/80 flex items-center justify-center text-xs font-bold">2</span>
+          <span>Phân thức 1/1</span>
+        </button>
+        <button data-tab="rat21" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span class="w-5 h-5 rounded-md bg-slate-200/80 flex items-center justify-center text-xs font-bold">3</span>
+          <span>Phân thức 2/1</span>
+        </button>
+        <button data-tab="quiz" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+          <span>Thử thách "Nhìn hình 5 giây"</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: HÀM BẬC 3                                        -->
+    <!-- ======================================================= -->
+    <section id="panel-cubic" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Interactive Graph + Controls -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Equation Bar -->
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Phương trình hiện tại</span>
+              <div id="cubic-eq" class="text-lg font-bold text-slate-900 mt-0.5"></div>
+            </div>
+            <button onclick="setCubicHighlight(0)" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+              Hiện tất cả
+            </button>
+          </div>
+
+          <!-- SVG Container -->
+          <div class="p-3 sm:p-4 bg-white">
+            <svg id="svg-cubic" viewBox="0 0 600 460" class="w-full h-auto rounded-xl border border-slate-100 bg-slate-50/40 select-none"></svg>
+          </div>
+
+          <!-- Presets & Sliders -->
+          <div class="px-5 py-4 bg-slate-50/80 border-t border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Ví dụ nhanh:</span>
+              <button onclick="applyCubicPreset(1, -3, 0, 2)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition shadow-xs">
+                a &gt; 0, x_I &gt; 0
+              </button>
+              <button onclick="applyCubicPreset(-1, -3, 0, 1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition shadow-xs">
+                a &lt; 0, x_I &lt; 0
+              </button>
+              <button onclick="applyCubicPreset(1, 0, -3, 1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition shadow-xs">
+                Tâm đối xứng trên Oy (b = 0)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số a</span>
+                  <span id="val-c-a" class="text-indigo-600 font-bold">1</span>
+                </div>
+                <input id="sl-c-a" type="range" min="-2" max="2" step="0.5" value="1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số b</span>
+                  <span id="val-c-b" class="text-indigo-600 font-bold">-3</span>
+                </div>
+                <input id="sl-c-b" type="range" min="-4" max="4" step="0.5" value="-3" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số c</span>
+                  <span id="val-c-c" class="text-indigo-600 font-bold">0</span>
+                </div>
+                <input id="sl-c-c" type="range" min="-4" max="4" step="0.5" value="0" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số d</span>
+                  <span id="val-c-d" class="text-indigo-600 font-bold">2</span>
+                </div>
+                <input id="sl-c-d" type="range" min="-3" max="3" step="0.5" value="2" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Steps -->
+      <div class="lg:col-span-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-900">1. Đồ thị Hàm bậc 3: <span class="math-inline" data-tex="y = ax^3 + bx^2 + cx + d"></span></h2>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="cubic-step-1" onclick="setCubicHighlight(1)" onmouseenter="setCubicHighlight(1)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B1</span>
+            <div class="space-y-1.5 text-sm">
+              <h3 class="font-bold text-slate-900">Nhìn nhánh ngoài cùng bên phải (tìm dấu <span class="math-inline" data-tex="a"></span>)</h3>
+              <ul class="space-y-1 text-slate-600 text-xs sm:text-sm">
+                <li class="flex items-center gap-2"><span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-xs">↗ Đi lên</span> <span class="math-inline" data-tex="\Rightarrow a > 0"></span></li>
+                <li class="flex items-center gap-2"><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-xs">↘ Đi xuống</span> <span class="math-inline" data-tex="\Rightarrow a < 0"></span></li>
+              </ul>
+              <div id="cubic-s1-live" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="cubic-step-2" onclick="setCubicHighlight(2)" onmouseenter="setCubicHighlight(2)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B2</span>
+            <div class="space-y-1.5 text-sm">
+              <h3 class="font-bold text-slate-900">Nhìn giao điểm với trục tung <span class="math-inline" data-tex="Oy"></span> (tìm <span class="math-inline" data-tex="d"></span>)</h3>
+              <p class="text-slate-600 text-xs sm:text-sm">Đồ thị cắt <span class="math-inline" data-tex="Oy"></span> tại điểm <span class="math-inline" data-tex="(0; y_0) \Rightarrow d = y_0"></span>.</p>
+              <div id="cubic-s2-live" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="cubic-step-3" onclick="setCubicHighlight(3)" onmouseenter="setCubicHighlight(3)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B3</span>
+            <div class="space-y-2 text-sm">
+              <h3 class="font-bold text-slate-900">Tìm <span class="math-inline" data-tex="b, c"></span> (xét tâm đối xứng &amp; cực trị)</h3>
+              <ul class="space-y-1.5 text-slate-600 text-xs sm:text-sm list-disc pl-4">
+                <li>Tâm đối xứng (điểm uốn) <span class="math-inline" data-tex="I(x_I; y_I)"></span> luôn là trung điểm của 2 điểm cực trị, với <span class="math-inline" data-tex="x_I = -\frac{b}{3a}"></span>.</li>
+                <li>Nếu <span class="math-inline" data-tex="I \in Oy \ (x_I = 0) \Rightarrow b = 0"></span>.</li>
+                <li>Nếu <span class="math-inline" data-tex="x_I > 0"></span> thì <span class="math-inline" data-tex="a, b"></span> <strong>trái dấu</strong>; nếu <span class="math-inline" data-tex="x_I < 0"></span> thì <span class="math-inline" data-tex="a, b"></span> <strong>cùng dấu</strong>.</li>
+              </ul>
+              <div id="cubic-s3-live" class="px-3 py-2 rounded-lg bg-indigo-50/70 border border-indigo-200 text-xs font-semibold text-indigo-900"></div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                <strong class="text-slate-800">Mẹo giải nhanh:</strong> Nếu đề cho tọa độ 2 cực trị <span class="math-inline" data-tex="(x_1; y_1), (x_2; y_2)"></span> <span class="math-inline" data-tex="\Rightarrow"></span> dùng ngay <span class="math-inline" data-tex="f'(x_1)=0, f'(x_2)=0, f(0)=d"></span> để giải nhanh ra hàm số.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: HÀM PHÂN THỨC 1/1                                -->
+    <!-- ======================================================= -->
+    <section id="panel-rat11" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Phương trình hiện tại</span>
+              <div id="rat11-eq" class="text-lg font-bold text-slate-900 mt-0.5"></div>
+            </div>
+            <button onclick="setRat11Highlight(0)" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+              Hiện tất cả
+            </button>
+          </div>
+
+          <div class="p-3 sm:p-4 bg-white">
+            <svg id="svg-rat11" viewBox="0 0 600 460" class="w-full h-auto rounded-xl border border-slate-100 bg-slate-50/40 select-none"></svg>
+          </div>
+
+          <div class="px-5 py-4 bg-slate-50/80 border-t border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Ví dụ nhanh:</span>
+              <button onclick="applyRat11Preset(2, -1, 1, 1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+                Đồng biến (y' &gt; 0)
+              </button>
+              <button onclick="applyRat11Preset(1, 2, 1, -1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+                Nghịch biến (y' &lt; 0)
+              </button>
+              <button onclick="applyRat11Preset(2, -3, 1, -2)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+                Tâm đối xứng góc phần tư I
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số a</span>
+                  <span id="val-r1-a" class="text-indigo-600 font-bold">2</span>
+                </div>
+                <input id="sl-r1-a" type="range" min="-3" max="3" step="1" value="2" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số b</span>
+                  <span id="val-r1-b" class="text-indigo-600 font-bold">-1</span>
+                </div>
+                <input id="sl-r1-b" type="range" min="-4" max="4" step="1" value="-1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số c (≠ 0)</span>
+                  <span id="val-r1-c" class="text-indigo-600 font-bold">1</span>
+                </div>
+                <input id="sl-r1-c" type="range" min="-2" max="2" step="1" value="1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số d</span>
+                  <span id="val-r1-d" class="text-indigo-600 font-bold">1</span>
+                </div>
+                <input id="sl-r1-d" type="range" min="-3" max="3" step="1" value="1" class="w-full" />
+              </div>
+            </div>
+            <p id="rat11-warn" class="hidden text-xs text-rose-600 font-semibold"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="lg:col-span-5 space-y-3.5">
+        <h2 class="text-base font-extrabold text-slate-900">2. Đồ thị Hàm phân thức 1/1: <span class="math-inline" data-tex="y = \dfrac{ax+b}{cx+d}"></span></h2>
+
+        <!-- Step 1 -->
+        <div id="rat11-step-1" onclick="setRat11Highlight(1)" onmouseenter="setRat11Highlight(1)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B1</span>
+            <div class="space-y-1.5 text-sm">
+              <h3 class="font-bold text-slate-900">Đọc 2 đường tiệm cận (nét đứt)</h3>
+              <ul class="space-y-1 text-slate-600 text-xs sm:text-sm list-disc pl-4">
+                <li>Đường thẳng đứng cắt <span class="math-inline" data-tex="Ox"></span> tại <span class="math-inline" data-tex="x_0 \Rightarrow"></span> <strong class="text-rose-600">TCĐ:</strong> <span class="math-inline" data-tex="x = x_0"></span> (nghiệm mẫu <span class="math-inline" data-tex="cx+d=0"></span>).</li>
+                <li>Đường thẳng ngang cắt <span class="math-inline" data-tex="Oy"></span> tại <span class="math-inline" data-tex="y_0 \Rightarrow"></span> <strong class="text-violet-600">TCN:</strong> <span class="math-inline" data-tex="y = y_0 = \frac{a}{c}"></span>.</li>
+                <li>Tâm đối xứng: <span class="math-inline" data-tex="I(x_0; y_0)"></span> (giao điểm 2 đường nét đứt).</li>
+              </ul>
+              <div id="rat11-s1-live" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="rat11-step-2" onclick="setRat11Highlight(2)" onmouseenter="setRat11Highlight(2)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B2</span>
+            <div class="space-y-1.5 text-sm">
+              <h3 class="font-bold text-slate-900">Đọc giao điểm với trục tọa độ</h3>
+              <ul class="space-y-1 text-slate-600 text-xs sm:text-sm list-disc pl-4">
+                <li>Cắt <span class="math-inline" data-tex="Oy"></span> tại <span class="math-inline" data-tex="(0; \frac{b}{d}) \Rightarrow"></span> tìm ngay được <span class="math-inline" data-tex="b"></span>.</li>
+                <li>Cắt <span class="math-inline" data-tex="Ox"></span> tại <span class="math-inline" data-tex="(-\frac{b}{a}; 0) \Rightarrow"></span> kiểm tra chéo lại <span class="math-inline" data-tex="a, b"></span>.</li>
+              </ul>
+              <div id="rat11-s2-live" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="rat11-step-3" onclick="setRat11Highlight(3)" onmouseenter="setRat11Highlight(3)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B3</span>
+            <div class="space-y-1.5 text-sm">
+              <h3 class="font-bold text-slate-900">Nhìn chiều đi lên/xuống (tìm dấu đạo hàm)</h3>
+              <ul class="space-y-1 text-slate-600 text-xs sm:text-sm list-disc pl-4">
+                <li>Cả 2 nhánh đi lên (từ trái sang phải) <span class="math-inline" data-tex="\Rightarrow y' > 0"></span>.</li>
+                <li>Cả 2 nhánh đi xuống <span class="math-inline" data-tex="\Rightarrow y' < 0"></span>.</li>
+              </ul>
+              <div id="rat11-s3-live" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Warning Box -->
+        <div class="rounded-2xl bg-rose-50 border-2 border-rose-200 p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 font-extrabold text-sm">!</div>
+          <div class="text-xs sm:text-sm text-rose-900 leading-relaxed">
+            <strong class="font-extrabold text-rose-700 block mb-0.5">CẢNH BÁO BẪY KINH ĐIỂN:</strong>
+            Hàm 1/1 <strong>không bao giờ có cực trị</strong> — thấy đề hỏi điểm cực đại hay cực tiểu là chọn <strong>SAI ngay lập tức!</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: HÀM PHÂN THỨC 2/1                                -->
+    <!-- ======================================================= -->
+    <section id="panel-rat21" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Dạng phân thức &amp; Dạng tách phần nguyên</span>
+              <div id="rat21-eq" class="text-base sm:text-lg font-bold text-slate-900 mt-0.5"></div>
+            </div>
+            <button onclick="setRat21Highlight(0)" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+              Hiện tất cả
+            </button>
+          </div>
+
+          <div class="p-3 sm:p-4 bg-white">
+            <svg id="svg-rat21" viewBox="0 0 600 460" class="w-full h-auto rounded-xl border border-slate-100 bg-slate-50/40 select-none"></svg>
+          </div>
+
+          <div class="px-5 py-4 bg-slate-50/80 border-t border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Ví dụ chuẩn:</span>
+              <button onclick="applyRat21Preset(1, 1, -1, 1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+                Chuẩn: TCĐ x = -1, TCX y = x + 1
+              </button>
+              <button onclick="applyRat21Preset(-1, 1, 1, -1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+                TCX đi xuống (có 2 cực trị)
+              </button>
+              <button onclick="applyRat21Preset(1, 1, -1, -1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">
+                Không có cực trị (luôn đồng biến)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">TCĐ x₀</span>
+                  <span id="val-r2-x0" class="text-rose-600 font-bold">-1</span>
+                </div>
+                <input id="sl-r2-x0" type="range" min="-2" max="2" step="1" value="-1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Hệ số góc k</span>
+                  <span id="val-r2-k" class="text-indigo-600 font-bold">1</span>
+                </div>
+                <input id="sl-r2-k" type="range" min="-2" max="2" step="1" value="1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Tung độ gốc q</span>
+                  <span id="val-r2-q" class="text-indigo-600 font-bold">1</span>
+                </div>
+                <input id="sl-r2-q" type="range" min="-2" max="2" step="1" value="1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-600">Phần dư r</span>
+                  <span id="val-r2-r" class="text-emerald-600 font-bold">1</span>
+                </div>
+                <input id="sl-r2-r" type="range" min="-2" max="2" step="1" value="1" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="lg:col-span-5 space-y-3.5">
+        <h2 class="text-base font-extrabold text-slate-900">3. Đồ thị Hàm phân thức 2/1: <span class="math-inline" data-tex="y = \dfrac{ax^2+bx+c}{mx+n}"></span></h2>
+
+        <!-- Step 1 -->
+        <div id="rat21-step-1" onclick="setRat21Highlight(1)" onmouseenter="setRat21Highlight(1)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B1</span>
+            <div class="space-y-1.5 text-sm">
+              <h3 class="font-bold text-slate-900">Đọc 2 đường tiệm cận (TCĐ &amp; TCX)</h3>
+              <ul class="space-y-1.5 text-slate-600 text-xs sm:text-sm list-disc pl-4">
+                <li><strong class="text-rose-600">TCĐ:</strong> <span class="math-inline" data-tex="x = x_0"></span> (đường nét đứt thẳng đứng).</li>
+                <li><strong class="text-violet-600">TCX:</strong> <span class="math-inline" data-tex="y = kx + q"></span> (đường nét đứt chéo). Nhìn 2 <strong>"điểm đẹp"</strong> tọa độ nguyên đường chéo đi qua để viết phương trình.</li>
+                <li><strong>Tâm đối xứng <span class="math-inline" data-tex="I"></span>:</strong> Giao điểm của TCĐ và TCX.</li>
+              </ul>
+              <div id="rat21-s1-live" class="mt-2 px-3 py-2 rounded-lg bg-violet-50/70 border border-violet-200 text-xs font-semibold text-violet-900"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="rat21-step-2" onclick="setRat21Highlight(2)" onmouseenter="setRat21Highlight(2)" class="step-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">B2</span>
+            <div class="space-y-2.5 text-sm w-full">
+              <h3 class="font-bold text-slate-900">Nhìn bẫy "khoảng đồng biến / nghịch biến"</h3>
+              <p class="text-slate-600 text-xs sm:text-sm">
+                Tuyệt đối <strong>không bao giờ</strong> đồng biến hoặc nghịch biến trên khoảng có chứa TCĐ <span class="math-inline" data-tex="x_0"></span> (tường chắn cấm màu đỏ trên trục <span class="math-inline" data-tex="Ox"></span>).
+              </p>
+
+              <!-- Dynamic SAI vs ĐÚNG Card -->
+              <div id="rat21-trap-card" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <!-- Filled dynamically by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: THỬ THÁCH "NHÌN HÌNH 5 GIÂY"                     -->
+    <!-- ======================================================= -->
+    <section id="panel-quiz" class="tab-panel hidden">
+      <div class="max-w-5xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Quiz Top Bar -->
+        <div class="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-lg">⚡</div>
+            <div>
+              <h2 class="font-extrabold text-base sm:text-lg leading-tight">Thử thách "Nhìn hình 5 giây"</h2>
+              <p class="text-xs text-slate-400">Phản xạ nhanh 3 loại đồ thị trọng tâm</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 text-sm font-bold">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700">
+              Điểm: <span id="quiz-score" class="text-emerald-400">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700">
+              Chuỗi: <span id="quiz-streak" class="text-amber-400">0</span> 🔥
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer Progress Bar -->
+        <div class="h-2 bg-slate-100 w-full overflow-hidden">
+          <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 transition-all duration-100" style="width: 100%"></div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="quiz-start-screen" class="p-8 sm:p-12 text-center space-y-5">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-extrabold text-slate-900">Sẵn sàng phá đảo trong 5 giây?</h3>
+          <p class="text-slate-600 max-w-lg mx-auto text-sm sm:text-base">
+            Hệ thống sẽ vẽ ngẫu nhiên đồ thị thuộc 3 dạng (Bậc 3, Phân thức 1/1, Phân thức 2/1). Bạn có đúng <strong>5 giây</strong> để chọn đáp án chính xác nhất!
+          </p>
+          <button onclick="startQuiz()" class="px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition transform active:scale-95">
+            Bắt đầu thử thách ngay
+          </button>
+        </div>
+
+        <!-- Active Quiz Screen -->
+        <div id="quiz-play-screen" class="hidden p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Random Graph -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl border border-slate-200 bg-slate-50/50 p-2">
+              <div id="quiz-countdown-badge" class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-slate-900/90 text-white font-extrabold text-sm shadow">
+                5.0s
+              </div>
+              <svg id="svg-quiz" viewBox="0 0 600 460" class="w-full h-auto rounded-xl bg-white"></svg>
+            </div>
+          </div>
+
+          <!-- Right: Question & Options -->
+          <div class="lg:col-span-6 space-y-4">
+            <span id="quiz-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700"></span>
+            <h3 id="quiz-question" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug"></h3>
+
+            <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
+
+            <!-- Feedback Box -->
+            <div id="quiz-feedback" class="hidden rounded-2xl p-4 border text-sm space-y-2">
+              <div id="quiz-feedback-title" class="font-extrabold text-base"></div>
+              <div id="quiz-feedback-desc" class="text-slate-700 leading-relaxed"></div>
+              <button onclick="nextQuizQuestion()" class="mt-2 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-8">
+    Bí Kíp "Nhìn Hình 5 Giây" • Công cụ học Toán trực quan với đồ thị SVG tương tác &amp; KaTeX
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. KATEX HELPER & MATH FORMATTING
+    // =========================================================================
+    function renderTex(el, tex, displayMode = false) {
+      if (!el) return;
+      if (window.katex) {
+        try {
+          window.katex.render(tex, el, { throwOnError: false, displayMode });
+        } catch (e) {
+          el.textContent = tex;
+        }
+      } else {
+        el.textContent = tex;
+      }
+    }
+
+    function renderAllStaticMath() {
+      document.querySelectorAll('.math-inline').forEach(el => {
+        const tex = el.getAttribute('data-tex');
+        if (tex) renderTex(el, tex, false);
+      });
+    }
+
+    function fmtNum(n) {
+      if (Math.abs(n) < 1e-9) return '0';
+      return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
+    }
+
+    function fmtTerm(coef, varStr, isFirst) {
+      if (Math.abs(coef) < 1e-9) return '';
+      const sign = coef > 0 ? (isFirst ? '' : ' + ') : (isFirst ? '-' : ' - ');
+      const absC = Math.abs(coef);
+      if (!varStr) return sign + fmtNum(absC);
+      const cStr = Math.abs(absC - 1) < 1e-9 ? '' : fmtNum(absC);
+      return sign + cStr + varStr;
+    }
+
+    // =========================================================================
+    // 2. CORE SVG COORDINATE SYSTEM (600 x 460, square grid 1 unit = 48px)
+    // =========================================================================
+    const SVG_W = 600, SVG_H = 460;
+    const CX = 300, CY = 230, SCALE = 48;
+    const X_MIN = -6.2, X_MAX = 6.2, Y_MIN = -4.8, Y_MAX = 4.8;
+
+    const toSvgX = x => CX + x * SCALE;
+    const toSvgY = y => CY - y * SCALE;
+
+    function createBaseSvgMarkup(idPrefix) {
+      let grid = '';
+      for (let x = -6; x <= 6; x++) {
+        const sx = toSvgX(x);
+        grid += `<line x1="${sx}" y1="0" x2="${sx}" y2="${SVG_H}" stroke="${x === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${x === 0 ? 1.5 : 1}" />`;
+        if (x !== 0 && x >= -5 && x <= 5) {
+          grid += `<text x="${sx}" y="${CY + 16}" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">${x}</text>`;
+        }
+      }
+      for (let y = -4; y <= 4; y++) {
+        const sy = toSvgY(y);
+        grid += `<line x1="0" y1="${sy}" x2="${SVG_W}" y2="${sy}" stroke="${y === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${y === 0 ? 1.5 : 1}" />`;
+        if (y !== 0) {
+          grid += `<text x="${CX - 10}" y="${sy + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">${y}</text>`;
+        }
+      }
+
+      return `
+        <defs>
+          <marker id="${idPrefix}-axis-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+          </marker>
+          <marker id="${idPrefix}-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+          </marker>
+          <marker id="${idPrefix}-arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+          </marker>
+        </defs>
+        ${grid}
+        <!-- Axes Ox, Oy -->
+        <line x1="12" y1="${CY}" x2="${SVG_W - 12}" y2="${CY}" stroke="#334155" stroke-width="2" marker-end="url(#${idPrefix}-axis-arrow)" />
+        <line x1="${CX}" y1="${SVG_H - 12}" x2="${CX}" y2="12" stroke="#334155" stroke-width="2" marker-end="url(#${idPrefix}-axis-arrow)" />
+        <text x="${SVG_W - 18}" y="${CY - 10}" font-size="13" font-weight="800" fill="#1e293b">x</text>
+        <text x="${CX + 10}" y="22" font-size="13" font-weight="800" fill="#1e293b">y</text>
+        <text x="${CX - 10}" y="${CY + 16}" font-size="11" font-weight="700" fill="#475569">O</text>
+      `;
+    }
+
+    /**
+     * Generates smooth SVG path(s) for y = fn(x), automatically splitting at vertical asymptotes
+     * and out-of-bounds y values so no ugly vertical connecting lines appear.
+     */
+    function buildCurvePath(fn, asymptoteX = null) {
+      const step = 0.035;
+      let d = '';
+      let penDown = false;
+      let prevY = null;
+
+      for (let x = X_MIN; x <= X_MAX; x += step) {
+        if (asymptoteX !== null && Math.abs(x - asymptoteX) < 0.045) {
+          penDown = false;
+          prevY = null;
+          continue;
+        }
+        const y = fn(x);
+        if (!Number.isFinite(y) || Math.abs(y) > 6.5) {
+          penDown = false;
+          prevY = null;
+          continue;
+        }
+        if (prevY !== null && Math.abs(y - prevY) > 4.0) {
+          penDown = false;
+        }
+        const sx = toSvgX(x).toFixed(2);
+        const sy = toSvgY(y).toFixed(2);
+        d += penDown ? ` L ${sx} ${sy}` : ` M ${sx} ${sy}`;
+        penDown = true;
+        prevY = y;
+      }
+      return d;
+    }
+
+    function drawTag(x, y, text, bgColor, textColor = '#ffffff') {
+      const padX = 8;
+      const estW = text.length * 6.8 + padX * 2;
+      const rx = Math.max(8, Math.min(SVG_W - estW - 8, x));
+      const ry = Math.max(24, Math.min(SVG_H - 12, y));
+      return `
+        <g>
+          <rect x="${rx}" y="${ry - 16}" width="${estW}" height="22" rx="6" fill="${bgColor}" opacity="0.95" />
+          <text x="${rx + estW / 2}" y="${ry - 1}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${textColor}">${text}</text>
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // 3. TAB 1: CUBIC FUNCTION
+    // =========================================================================
+    const cubicState = { a: 1, b: -3, c: 0, d: 2, highlight: 0 };
+
+    function setCubicHighlight(step) {
+      cubicState.highlight = step;
+      [1, 2, 3].forEach(i => {
+        const el = document.getElementById(`cubic-step-${i}`);
+        if (el) el.classList.toggle('active', step === i);
+      });
+      renderCubic();
+    }
+
+    function applyCubicPreset(a, b, c, d) {
+      cubicState.a = a; cubicState.b = b; cubicState.c = c; cubicState.d = d;
+      document.getElementById('sl-c-a').value = a;
+      document.getElementById('sl-c-b').value = b;
+      document.getElementById('sl-c-c').value = c;
+      document.getElementById('sl-c-d').value = d;
+      renderCubic();
+    }
+
+    function renderCubic() {
+      let { a, b, c, d, highlight } = cubicState;
+      if (Math.abs(a) < 0.1) a = 0.5;
+
+      document.getElementById('val-c-a').textContent = fmtNum(a);
+      document.getElementById('val-c-b').textContent = fmtNum(b);
+      document.getElementById('val-c-c').textContent = fmtNum(c);
+      document.getElementById('val-c-d').textContent = fmtNum(d);
+
+      // Equation KaTeX
+      const eqParts = [
+        fmtTerm(a, 'x^3', true),
+        fmtTerm(b, 'x^2', false),
+        fmtTerm(c, 'x', false),
+        fmtTerm(d, '', false)
+      ].join('');
+      renderTex(document.getElementById('cubic-eq'), `y = ${eqParts || '0'}`);
+
+      const f = x => a * x * x * x + b * x * x + c * x + d;
+      const svg = document.getElementById('svg-cubic');
+      let markup = createBaseSvgMarkup('cubic');
+
+      // Curve
+      const pathD = buildCurvePath(f);
+      markup += `<path d="${pathD}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />`;
+
+      // STEP 1: Rightmost branch arrow
+      const showS1 = highlight === 0 || highlight === 1;
+      if (showS1) {
+        // Find rightmost x where |f(x)| <= 3.6
+        let rx = 2.0;
+        for (let tx = 5.5; tx >= -2; tx -= 0.05) {
+          if (Math.abs(f(tx)) <= 3.4) { rx = tx; break; }
+        }
+        const rx2 = rx + 0.35;
+        const p1x = toSvgX(rx), p1y = toSvgY(f(rx));
+        const p2x = toSvgX(rx2), p2y = toSvgY(f(rx2));
+        const isUp = a > 0;
+        const col = isUp ? '#10b981' : '#f43f5e';
+        const marker = isUp ? 'url(#cubic-arrow-green)' : 'url(#cubic-arrow-red)';
+        markup += `
+          <g opacity="${highlight === 1 ? 1 : 0.85}">
+            <line x1="${p1x}" y1="${p1y}" x2="${p2x}" y2="${p2y}" stroke="${col}" stroke-width="${highlight === 1 ? 5 : 3.5}" marker-end="${marker}" />
+            ${drawTag(p2x - 105, isUp ? p2y + 26 : p2y - 12, isUp ? 'Nhánh phải ↗ (a > 0)' : 'Nhánh phải ↘ (a < 0)', col)}
+          </g>
+        `;
+      }
+
+      // STEP 2: Oy intersection (0, d)
+      const showS2 = highlight === 0 || highlight === 2;
+      if (showS2 && Math.abs(d) <= 4.5) {
+        const sx = toSvgX(0), sy = toSvgY(d);
+        markup += `
+          <g opacity="${highlight === 2 ? 1 : 0.9}">
+            ${highlight === 2 ? `<circle cx="${sx}" cy="${sy}" r="8" fill="#f59e0b" class="pulse-ring" />` : ''}
+            <circle cx="${sx}" cy="${sy}" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+            ${drawTag(sx + 12, sy + 6, `Cắt Oy: (0; ${fmtNum(d)}) ⇒ d = ${fmtNum(d)}`, '#d97706')}
+          </g>
+        `;
+      }
+
+      // STEP 3: Extrema & Inflection point I
+      const xI = -b / (3 * a);
+      const yI = f(xI);
+      const deltaPrime = b * b - 3 * a * c;
+      const showS3 = highlight === 0 || highlight === 3;
+
+      if (showS3) {
+        if (deltaPrime > 1e-6) {
+          const sq = Math.sqrt(deltaPrime);
+          const x1 = (-b - sq) / (3 * a);
+          const x2 = (-b + sq) / (3 * a);
+          const y1 = f(x1), y2 = f(x2);
+          if (Math.abs(y1) <= 5.5 && Math.abs(y2) <= 5.5) {
+            markup += `
+              <line x1="${toSvgX(x1)}" y1="${toSvgY(y1)}" x2="${toSvgX(x2)}" y2="${toSvgY(y2)}"
+                    stroke="#6366f1" stroke-width="2" stroke-dasharray="6,5" opacity="${highlight === 3 ? 1 : 0.75}" />
+              <circle cx="${toSvgX(x1)}" cy="${toSvgY(y1)}" r="5" fill="#6366f1" stroke="#fff" stroke-width="1.5" />
+              <circle cx="${toSvgX(x2)}" cy="${toSvgY(y2)}" r="5" fill="#6366f1" stroke="#fff" stroke-width="1.5" />
+            `;
+          }
+        }
+        if (Math.abs(xI) <= 5.5 && Math.abs(yI) <= 4.5) {
+          const ix = toSvgX(xI), iy = toSvgY(yI);
+          markup += `
+            <g>
+              ${highlight === 3 ? `<circle cx="${ix}" cy="${iy}" r="8" fill="#4f46e5" class="pulse-ring" />` : ''}
+              <circle cx="${ix}" cy="${iy}" r="6" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+              ${drawTag(ix - 50, iy - 16, `I(${fmtNum(xI)}; ${fmtNum(yI)})`, '#4f46e5')}
+            </g>
+          `;
+        }
+      }
+
+      svg.innerHTML = markup;
+
+      // Live explanations
+      document.getElementById('cubic-s1-live').innerHTML =
+        a > 0
+          ? `Hiện tại: Nhánh phải đi lên (↗) ⇒ <span class="text-emerald-600">a = ${fmtNum(a)} &gt; 0</span>`
+          : `Hiện tại: Nhánh phải đi xuống (↘) ⇒ <span class="text-rose-600">a = ${fmtNum(a)} &lt; 0</span>`;
+
+      document.getElementById('cubic-s2-live').innerHTML =
+        `Hiện tại: Đồ thị cắt Oy tại (0; ${fmtNum(d)}) ⇒ <span class="text-amber-600">d = ${fmtNum(d)}</span>`;
+
+      let s3Text = `Tâm đối xứng I(${fmtNum(xI)}; ${fmtNum(yI)}). `;
+      if (Math.abs(xI) < 1e-6) {
+        s3Text += `Vì x_I = 0 (nằm trên Oy) ⇒ b = 0.`;
+      } else if (xI > 0) {
+        s3Text += `Vì x_I > 0 ⇒ a, b trái dấu (a = ${fmtNum(a)}, b = ${fmtNum(b)}).`;
+      } else {
+        s3Text += `Vì x_I < 0 ⇒ a, b cùng dấu (a = ${fmtNum(a)}, b = ${fmtNum(b)}).`;
+      }
+      document.getElementById('cubic-s3-live').textContent = s3Text;
+    }
+
+    ['a', 'b', 'c', 'd'].forEach(k => {
+      document.getElementById(`sl-c-${k}`).addEventListener('input', e => {
+        let v = parseFloat(e.target.value);
+        if (k === 'a' && Math.abs(v) < 0.1) v = v >= 0 ? 0.5 : -0.5;
+        cubicState[k] = v;
+        renderCubic();
+      });
+    });
+
+    // =========================================================================
+    // 4. TAB 2: RATIONAL 1/1 FUNCTION
+    // =========================================================================
+    const rat11State = { a: 2, b: -1, c: 1, d: 1, highlight: 0 };
+
+    function setRat11Highlight(step) {
+      rat11State.highlight = step;
+      [1, 2, 3].forEach(i => {
+        const el = document.getElementById(`rat11-step-${i}`);
+        if (el) el.classList.toggle('active', step === i);
+      });
+      renderRat11();
+    }
+
+    function applyRat11Preset(a, b, c, d) {
+      rat11State.a = a; rat11State.b = b; rat11State.c = c; rat11State.d = d;
+      document.getElementById('sl-r1-a').value = a;
+      document.getElementById('sl-r1-b').value = b;
+      document.getElementById('sl-r1-c').value = c;
+      document.getElementById('sl-r1-d').value = d;
+      renderRat11();
+    }
+
+    function renderRat11() {
+      let { a, b, c, d, highlight } = rat11State;
+      const warnEl = document.getElementById('rat11-warn');
+      if (c === 0) c = 1;
+      const det = a * d - b * c;
+      if (det === 0) {
+        warnEl.classList.remove('hidden');
+        warnEl.textContent = 'Lưu ý: ad - bc = 0 (hàm suy biến thành hằng số). Hãy kéo thanh trượt để ad - bc ≠ 0.';
+      } else {
+        warnEl.classList.add('hidden');
+      }
+
+      document.getElementById('val-r1-a').textContent = fmtNum(a);
+      document.getElementById('val-r1-b').textContent = fmtNum(b);
+      document.getElementById('val-r1-c').textContent = fmtNum(c);
+      document.getElementById('val-r1-d').textContent = fmtNum(d);
+
+      const numStr = (fmtTerm(a, 'x', true) + fmtTerm(b, '', false)) || '0';
+      const denStr = (fmtTerm(c, 'x', true) + fmtTerm(d, '', false)) || '1';
+      renderTex(document.getElementById('rat11-eq'), `y = \\dfrac{${numStr}}{${denStr}}`);
+
+      const x0 = -d / c;
+      const y0 = a / c;
+      const f = x => (a * x + b) / (c * x + d);
+
+      const svg = document.getElementById('svg-rat11');
+      let markup = createBaseSvgMarkup('rat11');
+
+      // Asymptotes (Step 1)
+      const showS1 = highlight === 0 || highlight === 1;
+      const sx0 = toSvgX(x0), sy0 = toSvgY(y0);
+      if (showS1) {
+        markup += `
+          <line x1="${sx0}" y1="0" x2="${sx0}" y2="${SVG_H}" stroke="#f43f5e" stroke-width="${highlight === 1 ? 3 : 2}" stroke-dasharray="7,5" class="${highlight === 1 ? 'animate-dash' : ''}" />
+          <line x1="0" y1="${sy0}" x2="${SVG_W}" y2="${sy0}" stroke="#8b5cf6" stroke-width="${highlight === 1 ? 3 : 2}" stroke-dasharray="7,5" class="${highlight === 1 ? 'animate-dash' : ''}" />
+          ${drawTag(sx0 + 8, 34, `TCĐ: x = ${fmtNum(x0)}`, '#e11d48')}
+          ${drawTag(14, sy0 - 10, `TCN: y = ${fmtNum(y0)}`, '#7c3aed')}
+          ${highlight === 1 ? `<circle cx="${sx0}" cy="${sy0}" r="8" fill="#4f46e5" class="pulse-ring" />` : ''}
+          <circle cx="${sx0}" cy="${sy0}" r="6" fill="#4f46e5" stroke="#fff" stroke-width="2" />
+          ${drawTag(sx0 + 10, sy0 + 24, `I(${fmtNum(x0)}; ${fmtNum(y0)})`, '#4f46e5')}
+        `;
+      } else {
+        markup += `
+          <line x1="${sx0}" y1="0" x2="${sx0}" y2="${SVG_H}" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.45" />
+          <line x1="0" y1="${sy0}" x2="${SVG_W}" y2="${sy0}" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.45" />
+        `;
+      }
+
+      // Curve
+      if (det !== 0) {
+        const pathD = buildCurvePath(f, x0);
+        markup += `<path d="${pathD}" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />`;
+      }
+
+      // Step 2: Intersections with Oy and Ox
+      const showS2 = highlight === 0 || highlight === 2;
+      if (showS2 && det !== 0) {
+        if (d !== 0) {
+          const yInt = b / d;
+          if (Math.abs(yInt) <= 4.5) {
+            const py = toSvgY(yInt);
+            markup += `
+              ${highlight === 2 ? `<circle cx="${CX}" cy="${py}" r="8" fill="#f59e0b" class="pulse-ring" />` : ''}
+              <circle cx="${CX}" cy="${py}" r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="2" />
+              ${drawTag(CX + 10, py + 6, `Oy: (0; ${fmtNum(yInt)})`, '#d97706')}
+            `;
+          }
+        }
+        if (a !== 0) {
+          const xInt = -b / a;
+          if (Math.abs(xInt) <= 5.5) {
+            const px = toSvgX(xInt);
+            markup += `
+              ${highlight === 2 ? `<circle cx="${px}" cy="${CY}" r="8" fill="#0ea5e9" class="pulse-ring" />` : ''}
+              <circle cx="${px}" cy="${CY}" r="5.5" fill="#0ea5e9" stroke="#fff" stroke-width="2" />
+              ${drawTag(px - 36, CY + 28, `Ox: (${fmtNum(xInt)}; 0)`, '#0284c7')}
+            `;
+          }
+        }
+      }
+
+      // Step 3: Direction arrows on both branches
+      const showS3 = highlight === 0 || highlight === 3;
+      if (showS3 && det !== 0) {
+        const isInc = det > 0;
+        const col = isInc ? '#10b981' : '#f43f5e';
+        const marker = isInc ? 'url(#rat11-arrow-green)' : 'url(#rat11-arrow-red)';
+        [x0 - 1.3, x0 + 1.3].forEach(tx => {
+          if (tx > X_MIN + 0.5 && tx < X_MAX - 0.5) {
+            const y1 = f(tx), y2 = f(tx + 0.45);
+            if (Math.abs(y1) <= 4.0 && Math.abs(y2) <= 4.0) {
+              markup += `<line x1="${toSvgX(tx)}" y1="${toSvgY(y1)}" x2="${toSvgX(tx + 0.45)}" y2="${toSvgY(y2)}" stroke="${col}" stroke-width="${highlight === 3 ? 4.5 : 3}" marker-end="${marker}" />`;
+            }
+          }
+        });
+      }
+
+      svg.innerHTML = markup;
+
+      // Live explanations
+      document.getElementById('rat11-s1-live').textContent =
+        `Hiện tại: TCĐ x = ${fmtNum(x0)}, TCN y = ${fmtNum(y0)}, Tâm I(${fmtNum(x0)}; ${fmtNum(y0)})`;
+
+      const oyStr = d !== 0 ? `(0; ${fmtNum(b / d)})` : 'Không cắt Oy';
+      const oxStr = a !== 0 ? `(${fmtNum(-b / a)}; 0)` : 'Không cắt Ox';
+      document.getElementById('rat11-s2-live').textContent = `Cắt Oy tại ${oyStr} • Cắt Ox tại ${oxStr}`;
+
+      document.getElementById('rat11-s3-live').innerHTML =
+        det > 0
+          ? `ad - bc = ${fmtNum(det)} &gt; 0 ⇒ <span class="text-emerald-600">Cả 2 nhánh đi lên (y' &gt; 0)</span>`
+          : det < 0
+            ? `ad - bc = ${fmtNum(det)} &lt; 0 ⇒ <span class="text-rose-600">Cả 2 nhánh đi xuống (y' &lt; 0)</span>`
+            : `Hàm hằng (ad - bc = 0)`;
+    }
+
+    ['a', 'b', 'c', 'd'].forEach(k => {
+      document.getElementById(`sl-r1-${k}`).addEventListener('input', e => {
+        let v = parseInt(e.target.value, 10);
+        if (k === 'c' && v === 0) v = 1;
+        rat11State[k] = v;
+        renderRat11();
+      });
+    });
+
+    // =========================================================================
+    // 5. TAB 3: RATIONAL 2/1 FUNCTION (y = kx + q + r/(x - x0))
+    // =========================================================================
+    const rat21State = { k: 1, q: 1, x0: -1, r: 1, highlight: 0 };
+
+    function setRat21Highlight(step) {
+      rat21State.highlight = step;
+      [1, 2].forEach(i => {
+        const el = document.getElementById(`rat21-step-${i}`);
+        if (el) el.classList.toggle('active', step === i);
+      });
+      renderRat21();
+    }
+
+    function applyRat21Preset(k, q, x0, r) {
+      rat21State.k = k; rat21State.q = q; rat21State.x0 = x0; rat21State.r = r;
+      document.getElementById('sl-r2-k').value = k;
+      document.getElementById('sl-r2-q').value = q;
+      document.getElementById('sl-r2-x0').value = x0;
+      document.getElementById('sl-r2-r').value = r;
+      renderRat21();
+    }
+
+    function renderRat21() {
+      let { k, q, x0, r, highlight } = rat21State;
+      if (k === 0) k = 1;
+      if (r === 0) r = 1;
+
+      document.getElementById('val-r2-x0').textContent = fmtNum(x0);
+      document.getElementById('val-r2-k').textContent = fmtNum(k);
+      document.getElementById('val-r2-q').textContent = fmtNum(q);
+      document.getElementById('val-r2-r').textContent = fmtNum(r);
+
+      // Convert y = kx + q + r/(x - x0) to (ax^2 + bx + c)/(x - x0)
+      const a = k;
+      const b = q - k * x0;
+      const c = r - q * x0;
+      const numStr = (fmtTerm(a, 'x^2', true) + fmtTerm(b, 'x', false) + fmtTerm(c, '', false)) || '0';
+      const denStr = fmtTerm(1, 'x', true) + fmtTerm(-x0, '', false);
+      const tcxStr = (fmtTerm(k, 'x', true) + fmtTerm(q, '', false)) || '0';
+      const rSign = r > 0 ? '+' : '-';
+      renderTex(
+        document.getElementById('rat21-eq'),
+        `y = \\dfrac{${numStr}}{${denStr}} = ${tcxStr} ${rSign} \\dfrac{${Math.abs(r)}}{${denStr}}`
+      );
+
+      const f = x => k * x + q + r / (x - x0);
+      const tcx = x => k * x + q;
+
+      const svg = document.getElementById('svg-rat21');
+      let markup = createBaseSvgMarkup('rat21');
+
+      const sx0 = toSvgX(x0);
+      const yI = tcx(x0), syI = toSvgY(yI);
+
+      // Step 2: Forbidden barrier on Ox around x0
+      const showS2 = highlight === 0 || highlight === 2;
+      if (showS2) {
+        const leftB = toSvgX(x0 - 1), rightB = toSvgX(x0 + 1);
+        markup += `
+          <g opacity="${highlight === 2 ? 1 : 0.65}">
+            <rect x="${leftB}" y="${CY - 14}" width="${rightB - leftB}" height="28" rx="6" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4,3" />
+            <line x1="${sx0}" y1="${CY - 22}" x2="${sx0}" y2="${CY + 22}" stroke="#e11d48" stroke-width="4" />
+            ${drawTag(sx0 - 52, CY + 42, `Tường cấm x = ${fmtNum(x0)}`, '#e11d48')}
+          </g>
+        `;
+      }
+
+      // Asymptotes (Step 1)
+      const showS1 = highlight === 0 || highlight === 1;
+      const tcxX1 = -6, tcxY1 = tcx(tcxX1);
+      const tcxX2 = 6, tcxY2 = tcx(tcxX2);
+
+      markup += `
+        <line x1="${sx0}" y1="0" x2="${sx0}" y2="${SVG_H}" stroke="#f43f5e" stroke-width="${showS1 && highlight === 1 ? 3 : 2}" stroke-dasharray="7,5" />
+        <line x1="${toSvgX(tcxX1)}" y1="${toSvgY(tcxY1)}" x2="${toSvgX(tcxX2)}" y2="${toSvgY(tcxY2)}" stroke="#8b5cf6" stroke-width="${showS1 && highlight === 1 ? 3 : 2}" stroke-dasharray="7,5" />
+      `;
+
+      // Curve
+      const pathD = buildCurvePath(f, x0);
+      markup += `<path d="${pathD}" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />`;
+
+      // Two "nice integer points" on TCX
+      const p1x = 0, p1y = tcx(0);
+      const p2x = (x0 === 2) ? -2 : 2;
+      const p2y = tcx(p2x);
+
+      if (showS1) {
+        // Projection lines for p2
+        if (Math.abs(p2y) <= 4.2) {
+          markup += `
+            <line x1="${toSvgX(p2x)}" y1="${CY}" x2="${toSvgX(p2x)}" y2="${toSvgY(p2y)}" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="3,3" />
+            <line x1="${CX}" y1="${toSvgY(p2y)}" x2="${toSvgX(p2x)}" y2="${toSvgY(p2y)}" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="3,3" />
+            <circle cx="${toSvgX(p2x)}" cy="${toSvgY(p2y)}" r="5.5" fill="#8b5cf6" stroke="#fff" stroke-width="2" />
+            ${drawTag(toSvgX(p2x) + 8, toSvgY(p2y) - 6, `(${p2x}; ${p2y})`, '#7c3aed')}
+          `;
+        }
+        if (Math.abs(p1y) <= 4.2) {
+          markup += `
+            <circle cx="${toSvgX(p1x)}" cy="${toSvgY(p1y)}" r="5.5" fill="#8b5cf6" stroke="#fff" stroke-width="2" />
+            ${drawTag(toSvgX(p1x) + 10, toSvgY(p1y) + 18, `(${p1x}; ${p1y})`, '#7c3aed')}
+          `;
+        }
+        // Center I
+        markup += `
+          ${highlight === 1 ? `<circle cx="${sx0}" cy="${syI}" r="8" fill="#4f46e5" class="pulse-ring" />` : ''}
+          <circle cx="${sx0}" cy="${syI}" r="6" fill="#4f46e5" stroke="#fff" stroke-width="2" />
+          ${drawTag(sx0 + 10, syI - 10, `I(${fmtNum(x0)}; ${fmtNum(yI)})`, '#4f46e5')}
+          ${drawTag(sx0 + 8, 32, `TCĐ: x = ${fmtNum(x0)}`, '#e11d48')}
+        `;
+      }
+
+      svg.innerHTML = markup;
+
+      // Live Step 1 text
+      document.getElementById('rat21-s1-live').textContent =
+        `TCĐ: x = ${fmtNum(x0)} • TCX qua (${p1x}; ${p1y}) và (${p2x}; ${p2y}) ⇒ y = ${tcxStr} • Tâm I(${fmtNum(x0)}; ${fmtNum(yI)})`;
+
+      // Dynamic SAI vs ĐÚNG comparison card
+      const L = x0 - 1, R = x0 + 1;
+      document.getElementById('rat21-trap-card').innerHTML = `
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+          <div class="flex items-center gap-1.5 text-rose-700 font-extrabold text-xs mb-1">
+            <span>✕</span> SAI (Bị dính bẫy!)
+          </div>
+          <p class="text-xs text-rose-900">
+            Kết luận đơn điệu trên <strong class="line-through">(${L}; ${R})</strong> vì chứa TCĐ <strong>x = ${x0}</strong>.
+          </p>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+          <div class="flex items-center gap-1.5 text-emerald-700 font-extrabold text-xs mb-1">
+            <span>✓</span> ĐÚNG (Chuẩn 100%)
+          </div>
+          <p class="text-xs text-emerald-900">
+            Phải tách rời thành <strong>(${L}; ${x0})</strong> và <strong>(${x0}; ${R})</strong>.
+          </p>
+        </div>
+      `;
+    }
+
+    ['x0', 'k', 'q', 'r'].forEach(key => {
+      document.getElementById(`sl-r2-${key}`).addEventListener('input', e => {
+        let v = parseInt(e.target.value, 10);
+        if ((key === 'k' || key === 'r') && v === 0) v = 1;
+        rat21State[key] = v;
+        renderRat21();
+      });
+    });
+
+    // =========================================================================
+    // 6. TAB 4: 5-SECOND REFLEX MINI-GAME
+    // =========================================================================
+    let quizScore = 0, quizStreak = 0, quizTimer = null, quizTimeLeft = 5.0, currentQ = null, quizAnswered = false;
+
+    function generateQuestion() {
+      const types = ['cubic_a', 'cubic_d', 'cubic_b', 'rat11_asym', 'rat11_trap', 'rat21_trap'];
+      const pick = types[Math.floor(Math.random() * types.length)];
+
+      if (pick === 'cubic_a') {
+        const a = Math.random() > 0.5 ? 1 : -1;
+        const b = a > 0 ? -3 : 3;
+        const d = Math.floor(Math.random() * 3) - 1;
+        return {
+          tag: 'Hàm bậc 3 • Bước 1',
+          question: 'Nhìn nhánh ngoài cùng bên phải, dấu của hệ số a là gì?',
+          options: ['a > 0', 'a < 0', 'a = 0', 'Không xác định được'],
+          correct: a > 0 ? 0 : 1,
+          explain: a > 0
+            ? 'Nhánh ngoài cùng bên phải đi lên (↗) nên chắc chắn a > 0.'
+            : 'Nhánh ngoài cùng bên phải đi xuống (↘) nên chắc chắn a < 0.',
+          draw: svg => {
+            let m = createBaseSvgMarkup('quiz');
+            m += `<path d="${buildCurvePath(x => a * x * x * x + b * x * x + d)}" fill="none" stroke="#4f46e5" stroke-width="3.2" />`;
+            svg.innerHTML = m;
+          }
+        };
+      }
+
+      if (pick === 'cubic_d') {
+        const d = [-2, 1, 2][Math.floor(Math.random() * 3)];
+        const a = Math.random() > 0.5 ? 1 : -1;
+        return {
+          tag: 'Hàm bậc 3 • Bước 2',
+          question: 'Nhìn giao điểm với trục tung Oy, giá trị của d là bao nhiêu?',
+          options: [`d = ${d}`, `d = ${-d}`, `d = 0`, `d = ${d + 1}`],
+          correct: 0,
+          explain: `Đồ thị cắt trục tung Oy tại điểm (0; ${d}) nên d = ${d}.`,
+          draw: svg => {
+            let m = createBaseSvgMarkup('quiz');
+            m += `<path d="${buildCurvePath(x => a * x * x * x - 3 * a * x + d)}" fill="none" stroke="#4f46e5" stroke-width="3.2" />`;
+            m += `<circle cx="${CX}" cy="${toSvgY(d)}" r="5" fill="#f59e0b" stroke="#fff" stroke-width="2" />`;
+            svg.innerHTML = m;
+          }
+        };
+      }
+
+      if (pick === 'cubic_b') {
+        const a = 1;
+        const b = Math.random() > 0.5 ? -3 : 3; // xI = 1 (>0) or -1 (<0)
+        return {
+          tag: 'Hàm bậc 3 • Bước 3',
+          question: 'Biết a > 0. Nhìn vị trí tâm đối xứng I, dấu của hệ số b là gì?',
+          options: ['b < 0', 'b > 0', 'b = 0', 'Không đủ dữ kiện'],
+          correct: b < 0 ? 0 : 1,
+          explain: b < 0
+            ? 'Tâm đối xứng I nằm bên phải trục Oy (x_I > 0) ⇒ a, b trái dấu. Vì a > 0 nên b < 0.'
+            : 'Tâm đối xứng I nằm bên trái trục Oy (x_I < 0) ⇒ a, b cùng dấu. Vì a > 0 nên b > 0.',
+          draw: svg => {
+            let m = createBaseSvgMarkup('quiz');
+            m += `<path d="${buildCurvePath(x => a * x * x * x + b * x * x + 1)}" fill="none" stroke="#4f46e5" stroke-width="3.2" />`;
+            svg.innerHTML = m;
+          }
+        };
+      }
+
+      if (pick === 'rat11_asym') {
+        const x0 = Math.random() > 0.5 ? 1 : -1;
+        const y0 = Math.random() > 0.5 ? 2 : -1;
+        return {
+          tag: 'Phân thức 1/1 • Bước 1',
+          question: 'Đọc nhanh phương trình Tiệm cận đứng (TCĐ) và Tiệm cận ngang (TCN):',
+          options: [
+            `TCĐ: x = ${x0}, TCN: y = ${y0}`,
+            `TCĐ: x = ${y0}, TCN: y = ${x0}`,
+            `TCĐ: x = ${-x0}, TCN: y = ${y0}`,
+            `TCĐ: x = ${x0}, TCN: y = ${-y0}`
+          ],
+          correct: 0,
+          explain: `Đường nét đứt thẳng đứng cắt Ox tại x = ${x0} (TCĐ), đường nét đứt ngang cắt Oy tại y = ${y0} (TCN).`,
+          draw: svg => {
+            let m = createBaseSvgMarkup('quiz');
+            m += `<line x1="${toSvgX(x0)}" y1="0" x2="${toSvgX(x0)}" y2="${SVG_H}" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6,5" />`;
+            m += `<line x1="0" y1="${toSvgY(y0)}" x2="${SVG_W}" y2="${toSvgY(y0)}" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6,5" />`;
+            m += `<path d="${buildCurvePath(x => y0 + 1.5 / (x - x0), x0)}" fill="none" stroke="#0f172a" stroke-width="3" />`;
+            svg.innerHTML = m;
+          }
+        };
+      }
+
+      if (pick === 'rat11_trap') {
+        return {
+          tag: 'Phân thức 1/1 • Bẫy Cực Trị',
+          question: 'Khẳng định nào sau đây ĐÚNG về cực trị của đồ thị hàm 1/1 này?',
+          options: [
+            'Hàm số không có cực trị',
+            'Hàm số có 1 điểm cực đại',
+            'Hàm số có 2 điểm cực trị',
+            'Hàm số đạt cực tiểu tại x = 1'
+          ],
+          correct: 0,
+          explain: 'Quy tắc vàng: Hàm phân thức bậc nhất/bậc nhất (1/1) KHÔNG BAO GIỜ có cực trị!',
+          draw: svg => {
+            let m = createBaseSvgMarkup('quiz');
+            m += `<line x1="${toSvgX(1)}" y1="0" x2="${toSvgX(1)}" y2="${SVG_H}" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6,5" />`;
+            m += `<line x1="0" y1="${toSvgY(1)}" x2="${SVG_W}" y2="${toSvgY(1)}" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6,5" />`;
+            m += `<path d="${buildCurvePath(x => 1 - 1.5 / (x - 1), 1)}" fill="none" stroke="#0f172a" stroke-width="3" />`;
+            svg.innerHTML = m;
+          }
+        };
+      }
+
+      // rat21_trap
+      const x0 = Math.random() > 0.5 ? -1 : 1;
+      return {
+        tag: 'Phân thức 2/1 • Bẫy Đơn Điệu',
+        question: `Với TCĐ x = ${x0}, khẳng định nào sau đây SAI (bị dính bẫy)?`,
+        options: [
+          `Hàm số đơn điệu trên (${x0 - 1}; ${x0 + 1})`,
+          `Hàm số nghịch biến trên (${x0 - 1}; ${x0})`,
+          `Hàm số nghịch biến trên (${x0}; ${x0 + 1})`,
+          `Đồ thị có tâm đối xứng nằm trên x = ${x0}`
+        ],
+        correct: 0,
+        explain: `Khoảng (${x0 - 1}; ${x0 + 1}) chứa TCĐ x = ${x0} nên tuyệt đối không thể đồng biến/nghịch biến trên khoảng này!`,
+        draw: svg => {
+          let m = createBaseSvgMarkup('quiz');
+          m += `<line x1="${toSvgX(x0)}" y1="0" x2="${toSvgX(x0)}" y2="${SVG_H}" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6,5" />`;
+          m += `<line x1="${toSvgX(-6)}" y1="${toSvgY(-5)}" x2="${toSvgX(6)}" y2="${toSvgY(7)}" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6,5" />`;
+          m += `<path d="${buildCurvePath(x => x + 1 + 1 / (x - x0), x0)}" fill="none" stroke="#0f172a" stroke-width="3" />`;
+          svg.innerHTML = m;
+        }
+      };
+    }
+
+    function startQuiz() {
+      quizScore = 0;
+      quizStreak = 0;
+      document.getElementById('quiz-score').textContent = '0';
+      document.getElementById('quiz-streak').textContent = '0';
+      document.getElementById('quiz-start-screen').classList.add('hidden');
+      document.getElementById('quiz-play-screen').classList.remove('hidden');
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      clearInterval(quizTimer);
+      quizAnswered = false;
+      currentQ = generateQuestion();
+
+      // Shuffle options while tracking correct index
+      const indexed = currentQ.options.map((text, idx) => ({ text, isCorrect: idx === currentQ.correct }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+      currentQ.shuffled = indexed;
+
+      document.getElementById('quiz-tag').textContent = currentQ.tag;
+      document.getElementById('quiz-question').textContent = currentQ.question;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      currentQ.draw(document.getElementById('svg-quiz'));
+
+      const optWrap = document.getElementById('quiz-options');
+      optWrap.innerHTML = indexed.map((opt, idx) => `
+        <button onclick="answerQuiz(${idx})" id="qopt-${idx}"
+          class="w-full text-left px-4 py-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/50 font-semibold text-sm text-slate-800 transition flex items-center gap-3">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+          <span>${opt.text}</span>
+        </button>
+      `).join('');
+
+      // Start 5.0s countdown
+      quizTimeLeft = 5.0;
+      updateTimerUI();
+      quizTimer = setInterval(() => {
+        quizTimeLeft = Math.max(0, quizTimeLeft - 0.1);
+        updateTimerUI();
+        if (quizTimeLeft <= 0) {
+          clearInterval(quizTimer);
+          answerQuiz(-1); // Timeout
+        }
+      }, 100);
+    }
+
+    function updateTimerUI() {
+      document.getElementById('quiz-timer-bar').style.width = `${(quizTimeLeft / 5.0) * 100}%`;
+      const badge = document.getElementById('quiz-countdown-badge');
+      badge.textContent = `${quizTimeLeft.toFixed(1)}s`;
+      badge.className = `absolute top-4 right-4 z-10 px-3 py-1 rounded-full font-extrabold text-sm shadow ${
+        quizTimeLeft <= 1.5 ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-900/90 text-white'
+      }`;
+    }
+
+    function answerQuiz(choiceIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      clearInterval(quizTimer);
+
+      const isCorrect = choiceIdx >= 0 && currentQ.shuffled[choiceIdx].isCorrect;
+      if (isCorrect) {
+        quizScore += 10;
+        quizStreak += 1;
+      } else {
+        quizStreak = 0;
+      }
+      document.getElementById('quiz-score').textContent = quizScore;
+      document.getElementById('quiz-streak').textContent = quizStreak;
+
+      // Style buttons
+      currentQ.shuffled.forEach((opt, idx) => {
+        const btn = document.getElementById(`qopt-${idx}`);
+        btn.disabled = true;
+        if (opt.isCorrect) {
+          btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm text-emerald-900 flex items-center gap-3';
+        } else if (idx === choiceIdx) {
+          btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-sm text-rose-900 flex items-center gap-3';
+        } else {
+          btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-slate-100 bg-slate-50 font-medium text-sm text-slate-400 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbDesc = document.getElementById('quiz-feedback-desc');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        fb.className = 'rounded-2xl p-4 border-2 border-emerald-200 bg-emerald-50 text-sm space-y-2';
+        fbTitle.className = 'font-extrabold text-base text-emerald-700';
+        fbTitle.textContent = `✓ Chính xác! (+10 điểm — còn dư ${quizTimeLeft.toFixed(1)}s)`;
+      } else {
+        fb.className = 'rounded-2xl p-4 border-2 border-rose-200 bg-rose-50 text-sm space-y-2';
+        fbTitle.className = 'font-extrabold text-base text-rose-700';
+        fbTitle.textContent = choiceIdx === -1 ? '⏱ Hết 5 giây rồi!' : '✕ Chưa chính xác!';
+      }
+      fbDesc.textContent = currentQ.explain;
+    }
+
+    // =========================================================================
+    // 7. TAB NAVIGATION & INITIALIZATION
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isQuiz = b.getAttribute('data-tab') === 'quiz';
+          if (b === btn) {
+            b.className = 'tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-sm';
+          } else if (isQuiz) {
+            b.className = 'tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+          } else {
+            b.className = 'tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200';
+          }
+        });
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+
+        if (target !== 'quiz') clearInterval(quizTimer);
+      });
+    });
+
+    window.addEventListener('load', () => {
+      renderAllStaticMath();
+      renderCubic();
+      renderRat11();
+      renderRat21();
+    });
+  </script>
+</body>
+</html>

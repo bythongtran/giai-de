@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thực hành Phác thảo &amp; Đọc Đồ thị Hàm số - Toán 12</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+
+    @keyframes blinkWarn {
+      0%, 100% { opacity: 1; stroke-width: 4; }
+      50% { opacity: 0.35; stroke-width: 2.5; }
+    }
+    .blink-warn {
+      animation: blinkWarn 1s ease-in-out infinite;
+    }
+
+    .toggle-pill {
+      transition: all 0.18s ease;
+    }
+    .toggle-pill.on {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+    .toggle-pill.off {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm shrink-0 transition">← Trang chủ</a>
+          <div class="flex items-center gap-1.5 bg-white border border-slate-200 px-2 py-1 rounded-xl shrink-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz-h31ojQsc7Yjhpts78Q9zlV3HmOIaJlhUgRLGFgRHQ&s=10"
+                 alt="Logo Sở GD&ĐT" class="h-6 sm:h-7 w-auto object-contain rounded"
+                 onerror="this.onerror=null;this.src='https://placehold.co/56x28/ffffff/1e3a8a?text=SGD';" />
+            <div class="h-4 w-px bg-slate-200"></div>
+            <img src="https://fschool.fpt.edu.vn/wp-content/uploads/2026/02/logo-FSC.webp"
+                 alt="Logo FPT School" class="h-6 sm:h-7 w-auto object-contain rounded"
+                 onerror="this.onerror=null;this.src='https://placehold.co/64x28/ffffff/f97316?text=FPT';" />
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+              Thực hành Phác thảo &amp; Đọc Đồ thị Hàm số
+            </h1>
+            <p class="text-xs text-slate-500">Chuyên đề Toán 12 • 5 bài tập trọng tâm với đồ thị SVG chính xác 100%</p>
+          </div>
+        </div>
+
+        <!-- Score & Reset -->
+        <div class="flex items-center gap-2.5 self-start md:self-auto">
+          <div class="px-3.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm font-bold text-blue-800 flex items-center gap-2">
+            <span>Tiến độ:</span>
+            <span id="global-score" class="text-blue-600">0 / 19 ý</span>
+          </div>
+          <button onclick="resetCurrentExercise()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Làm lại bài này</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Exercise Tabs -->
+      <nav class="mt-3 flex gap-2 overflow-x-auto pb-1" id="ex-tabs">
+        <button data-ex="1" class="ex-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm">
+          Bài 1: Bậc ba
+        </button>
+        <button data-ex="2" class="ex-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Bài 2: Phân thức 1/1
+        </button>
+        <button data-ex="3" class="ex-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Bài 3: 2/1 Chéo xuống
+        </button>
+        <button data-ex="4" class="ex-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Bài 4: 2/1 Mẫu 2x-1
+        </button>
+        <button data-ex="5" class="ex-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Bài 5: Đồ thị f'(x)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: SVG GRAPH + LAYER CONTROLS -->
+      <div class="lg:col-span-7 space-y-4 lg:sticky lg:top-28">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Graph Top Bar -->
+          <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Đồ thị trực quan (SVG chính xác)</span>
+              <div id="graph-title" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5"></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setPracticeMode(true)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700 transition" title="Ẩn đường cong để tự phác thảo ra giấy">
+                Ẩn đường cong
+              </button>
+              <button onclick="setPracticeMode(false)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 transition">
+                Hiện đầy đủ
+              </button>
+            </div>
+          </div>
+
+          <!-- SVG Viewport -->
+          <div class="p-3 sm:p-4 bg-white">
+            <svg id="main-svg" viewBox="0 0 640 480" class="w-full h-auto rounded-xl border border-slate-100 bg-slate-50/40 select-none"></svg>
+          </div>
+
+          <!-- Layer Toggles & Interactive Tools -->
+          <div class="px-5 py-4 bg-slate-50/80 border-t border-slate-200 space-y-3">
+            <!-- Base Layers -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Lớp vẽ hình:</span>
+              <button id="btn-layer-points" onclick="toggleLayer('points')" class="toggle-pill on px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5">
+                <span>●</span> Điểm đặc biệt &amp; Tiệm cận
+              </button>
+              <button id="btn-layer-curve" onclick="toggleLayer('curve')" class="toggle-pill on px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5">
+                <span>〜</span> Đường cong đồ thị
+              </button>
+            </div>
+
+            <!-- Exercise-Specific Interactive Controls -->
+            <div id="ex-controls" class="pt-2 border-t border-slate-200/80"></div>
+          </div>
+        </div>
+
+        <!-- Optional Extra Visual Panel (e.g. Sign Table in Ex 5) -->
+        <div id="extra-visual-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5"></div>
+      </div>
+
+      <!-- RIGHT COLUMN: PROBLEM DESCRIPTION + INTERACTIVE QUESTIONS -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Problem Statement Card -->
+        <div id="problem-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3"></div>
+
+        <!-- Questions List -->
+        <div id="questions-container" class="space-y-3.5"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-8">
+    Chuyên đề Toán 12 • Thực hành Phác thảo &amp; Đọc Đồ thị Hàm số (5 bài tập trọng tâm)
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & KATEX UTILITIES
+    // =========================================================================
+    let currentEx = 1;
+    const layers = { points: true, curve: true };
+
+    // Interactive tool states per exercise
+    const toolState = {
+      ex1_showM: false,
+      ex1_m: 2.0,
+      ex2_trap: false,
+      ex2_seg: false,
+      ex3_dist: false,
+      ex3_y3: false,
+      ex4_tri: false,
+      ex4_dist: false,
+      ex4_holeMode: false,
+      ex5_signs: false,
+      ex5_table: false
+    };
+
+    // User answers & grading status: key = questionId, value = { answered, correct, userVal }
+    const answersState = {};
+    const TOTAL_ITEMS = 19; // Ex1:4 + Ex2:4 + Ex3:4 + Ex4:5 + Ex5:2 = 19
+
+    function renderTexInElement(container) {
+      if (!window.katex || !container) return;
+      container.querySelectorAll('.math').forEach(el => {
+        const tex = el.getAttribute('data-tex');
+        const disp = el.hasAttribute('data-display');
+        if (tex) {
+          try {
+            window.katex.render(tex, el, { throwOnError: false, displayMode: disp });
+          } catch (e) {
+            el.textContent = tex;
+          }
+        }
+      });
+    }
+
+    function m(tex) {
+      return `<span class="math" data-tex="${tex.replace(/"/g, '&quot;')}"></span>`;
+    }
+
+    // =========================================================================
+    // 2. MATHEMATICAL SVG PLOTTER ENGINE
+    // =========================================================================
+    const SVG_W = 640, SVG_H = 480;
+
+    function createPlotter(xMin, xMax, yMin, yMax) {
+      const padL = 36, padR = 26, padT = 26, padB = 34;
+      const plotW = SVG_W - padL - padR;
+      const plotH = SVG_H - padT - padB;
+
+      const toX = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toY = y => padT + ((yMax - y) / (yMax - yMin)) * plotH;
+
+      function baseMarkup(idPrefix = 'p') {
+        let grid = '';
+        const xStart = Math.ceil(xMin), xEnd = Math.floor(xMax);
+        const yStart = Math.ceil(yMin), yEnd = Math.floor(yMax);
+        const ox = toX(0), oy = toY(0);
+
+        for (let x = xStart; x <= xEnd; x++) {
+          const sx = toX(x);
+          grid += `<line x1="${sx}" y1="${padT}" x2="${sx}" y2="${SVG_H - padB}" stroke="${x === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${x === 0 ? 1.4 : 1}" />`;
+          if (x !== 0) {
+            grid += `<text x="${sx}" y="${Math.min(SVG_H - 12, Math.max(padT + 14, oy + 16))}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">${x}</text>`;
+          }
+        }
+        for (let y = yStart; y <= yEnd; y++) {
+          const sy = toY(y);
+          grid += `<line x1="${padL}" y1="${sy}" x2="${SVG_W - padR}" y2="${sy}" stroke="${y === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${y === 0 ? 1.4 : 1}" />`;
+          if (y !== 0) {
+            grid += `<text x="${Math.max(24, Math.min(SVG_W - 20, ox - 8))}" y="${sy + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">${y}</text>`;
+          }
+        }
+
+        return `
+          <defs>
+            <clipPath id="${idPrefix}-clip">
+              <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" />
+            </clipPath>
+            <marker id="${idPrefix}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+            </marker>
+          </defs>
+          ${grid}
+          <!-- Axes -->
+          <line x1="${padL - 8}" y1="${oy}" x2="${SVG_W - padR + 10}" y2="${oy}" stroke="#334155" stroke-width="2" marker-end="url(#${idPrefix}-arrow)" />
+          <line x1="${ox}" y1="${SVG_H - padB + 8}" x2="${ox}" y2="${padT - 10}" stroke="#334155" stroke-width="2" marker-end="url(#${idPrefix}-arrow)" />
+          <text x="${SVG_W - padR + 4}" y="${oy - 10}" font-size="13" font-weight="800" fill="#0f172a">x</text>
+          <text x="${ox + 10}" y="${padT - 2}" font-size="13" font-weight="800" fill="#0f172a">y</text>
+          <text x="${ox - 8}" y="${oy + 15}" text-anchor="end" font-size="11" font-weight="700" fill="#475569">O</text>
+        `;
+      }
+
+      function curvePath(fn, asymX = null, xA = xMin, xB = xMax) {
+        const steps = 600;
+        const dx = (xB - xA) / steps;
+        let d = '';
+        let pen = false;
+        let prevY = null;
+        const ySpan = yMax - yMin;
+
+        for (let i = 0; i <= steps; i++) {
+          const x = xA + i * dx;
+          if (asymX !== null && Math.abs(x - asymX) < dx * 1.4) {
+            pen = false; prevY = null; continue;
+          }
+          const y = fn(x);
+          if (!Number.isFinite(y) || y < yMin - ySpan * 0.6 || y > yMax + ySpan * 0.6) {
+            pen = false; prevY = null; continue;
+          }
+          if (prevY !== null && Math.abs(y - prevY) > ySpan * 0.8) {
+            pen = false;
+          }
+          const sx = toX(x).toFixed(2);
+          const sy = toY(y).toFixed(2);
+          d += pen ? ` L ${sx} ${sy}` : ` M ${sx} ${sy}`;
+          pen = true;
+          prevY = y;
+        }
+        return d;
+      }
+
+      function projLines(x, y, color = '#94a3b8') {
+        const sx = toX(x), sy = toY(y), ox = toX(0), oy = toY(0);
+        let out = '';
+        if (Math.abs(x) > 1e-6) {
+          out += `<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${oy}" stroke="${color}" stroke-width="1.2" stroke-dasharray="4,4" />`;
+        }
+        if (Math.abs(y) > 1e-6) {
+          out += `<line x1="${sx}" y1="${sy}" x2="${ox}" y2="${sy}" stroke="${color}" stroke-width="1.2" stroke-dasharray="4,4" />`;
+        }
+        return out;
+      }
+
+      function dot(x, y, color = '#2563eb', r = 5) {
+        return `<circle cx="${toX(x)}" cy="${toY(y)}" r="${r}" fill="${color}" stroke="#ffffff" stroke-width="2" />`;
+      }
+
+      function badge(x, y, text, bg = '#1e293b', dx = 8, dy = -8) {
+        const sx = toX(x) + dx;
+        const sy = toY(y) + dy;
+        const w = text.length * 6.6 + 14;
+        const rx = Math.max(8, Math.min(SVG_W - w - 8, sx));
+        const ry = Math.max(22, Math.min(SVG_H - 8, sy));
+        return `
+          <g>
+            <rect x="${rx}" y="${ry - 15}" width="${w}" height="20" rx="5" fill="${bg}" opacity="0.93" />
+            <text x="${rx + w / 2}" y="${ry - 1.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${text}</text>
+          </g>
+        `;
+      }
+
+      return { toX, toY, baseMarkup, curvePath, projLines, dot, badge, padL, padR, padT, padB, plotW, plotH };
+    }
+
+    // =========================================================================
+    // 3. EXERCISE DATA DEFINITIONS (EXACT MATH & EXPLANATIONS)
+    // =========================================================================
+    const EXERCISES = {
+      1: {
+        title: `Bài 1. Đồ thị hàm bậc ba ${m('y = -x^3 + 6x^2 - 9x + 4')}`,
+        badge: 'Dạng Phần I & Câu 2 Phần II',
+        descHtml: `
+          <p>Cho hàm số bậc ba ${m('y = f(x) = ax^3 + bx^2 + cx + d')} (${m('a \\neq 0')}) liên tục trên ${m('\\mathbb{R}')}:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+            <li>Nhánh ngoài cùng bên trái từ ${m('+\\infty')} đi xuống; nhánh ngoài cùng bên phải đi xuống ${m('-\\infty')}.</li>
+            <li>Đi từ trái sang phải: đồ thị đi xuống cắt trục tung ${m('Oy')} tại ${m('(0; 4)')}, hạ xuống chạm điểm cực tiểu ${m('(1; 0)')} (tiếp xúc với trục hoành ${m('Ox')} tại ${m('x = 1')}), đi lên qua điểm uốn ${m('I(2; 2)')}, leo lên điểm cực đại ${m('(3; 4)')}, sau đó đi xuống cắt trục hoành ${m('Ox')} tại ${m('(4; 0)')} rồi lao xuống ${m('-\\infty')}.</li>
+          </ul>
+        `,
+        questions: [
+          {
+            id: '1a', type: 'tf', label: 'a)',
+            text: `Hệ số ${m('a < 0')} và ${m('d = 4')}.`,
+            correct: true,
+            explain: `Nhánh ngoài cùng bên phải đi xuống ${m('-\\infty \\Rightarrow a < 0')}. Đồ thị cắt ${m('Oy')} tại ${m('(0; 4) \\Rightarrow d = 4')}.`
+          },
+          {
+            id: '1b', type: 'tf', label: 'b)',
+            text: `Tâm đối xứng của đồ thị hàm số là điểm ${m('I(2; 2)')}.`,
+            correct: true,
+            explain: `Tâm đối xứng là trung điểm của hai điểm cực trị ${m('(1; 0)')} và ${m('(3; 4)')}: ${m('I\\left(\\frac{1+3}{2}; \\frac{0+4}{2}\\right) = I(2; 2)')}.`
+          },
+          {
+            id: '1c', type: 'tf', label: 'c)',
+            text: `Phương trình ${m('f(x) = m')} có đúng ${m('3')} nghiệm thực phân biệt khi và chỉ khi ${m('0 \\le m \\le 4')}.`,
+            correct: false,
+            explain: `<strong>Sai!</strong> Phải là ${m('0 < m < 4')} (không lấy dấu bằng). Tại ${m('m = 0')} hoặc ${m('m = 4')}, đường thẳng ${m('y = m')} tiếp xúc với đồ thị nên chỉ có đúng <strong>2 nghiệm</strong>. Hãy kéo thanh trượt ${m('y = m')} bên trái để kiểm chứng!`
+          },
+          {
+            id: '1d', type: 'tf', label: 'd)',
+            text: `Giá trị của biểu thức ${m('a + b + c + d')} bằng ${m('0')}.`,
+            correct: true,
+            explain: `Ta có ${m('f(1) = a(1)^3 + b(1)^2 + c(1) + d = a + b + c + d')}. Nhìn đồ thị thấy đồ thị đi qua điểm cực tiểu ${m('(1; 0)')} nên ${m('f(1) = 0')}.`
+          }
+        ]
+      },
+
+      2: {
+        title: `Bài 2. Đồ thị hàm phân thức 1/1 ${m('y = \\dfrac{x - 2}{x + 2}')}`,
+        badge: 'Dạng Phần I & Câu 2 Phần II',
+        descHtml: `
+          <p>Cho hàm số ${m('y = f(x) = \\dfrac{ax + b}{x + c}')} xác định trên ${m('\\mathbb{R} \\setminus \\{-2\\}')}:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+            <li>Hai đường tiệm cận vẽ bằng nét đứt: đường thẳng đứng cắt ${m('Ox')} tại ${m('(-2; 0)')} và đường thẳng ngang cắt ${m('Oy')} tại ${m('(0; 1)')}.</li>
+            <li><strong>Nhánh trái</strong> (${m('x < -2')}, nằm trên TCN): từ sát TCN đi lên qua ${m('(-6; 2)')}, ${m('(-4; 3)')}, ${m('(-3; 5)')} rồi vút lên ${m('+\\infty')}.</li>
+            <li><strong>Nhánh phải</strong> (${m('x > -2')}, nằm dưới TCN): từ ${m('-\\infty')} đi lên qua ${m('(-1; -3)')}, cắt ${m('Oy')} tại ${m('(0; -1)')}, cắt ${m('Ox')} tại ${m('(2; 0)')} rồi tiến sát TCN.</li>
+          </ul>
+        `,
+        questions: [
+          {
+            id: '2a', type: 'tf', label: 'a)',
+            text: `Vì ${m("f'(x) > 0")} với mọi ${m('x \\neq -2')} nên hàm số đồng biến trên khoảng ${m('(-3; 0)')}.`,
+            correct: false,
+            explain: `<strong>Sai (Bẫy kinh điển)!</strong> Khoảng ${m('(-3; 0)')} chứa điểm gián đoạn (TCĐ) ${m('x = -2')}. Chỉ được kết luận đồng biến trên từng khoảng tách rời ${m('(-3; -2)')} và ${m('(-2; 0)')}.`
+          },
+          {
+            id: '2b', type: 'tf', label: 'b)',
+            text: `Tâm đối xứng của đồ thị là điểm ${m('I(-2; 1)')}.`,
+            correct: true,
+            explain: `Tâm đối xứng của hàm 1/1 là giao điểm của TCĐ ${m('x = -2')} và TCN ${m('y = 1')}, tức là ${m('I(-2; 1)')}.`
+          },
+          {
+            id: '2c', type: 'tf', label: 'c)',
+            text: `Trên đoạn ${m('[-1; 2]')}, giá trị nhỏ nhất của hàm số ${m('g(x) = f(x) + 3')} bằng ${m('0')}.`,
+            correct: true,
+            explain: `Trên đoạn ${m('[-1; 2]')}, hàm ${m('f(x)')} liên tục và đồng biến nên ${m('\\min_{[-1;2]} f(x) = f(-1) = -3')}. Suy ra ${m('\\min_{[-1;2]} g(x) = -3 + 3 = 0')}.`
+          },
+          {
+            id: '2d', type: 'tf', label: 'd)',
+            text: `Tổng các hệ số ${m('a + b + c')} bằng ${m('1')}.`,
+            correct: true,
+            explain: `TCĐ ${m('x = -2 \\Rightarrow c = 2')}; TCN ${m('y = 1 \\Rightarrow a = 1')}; cắt ${m('Oy')} tại ${m('(0; -1) \\Rightarrow \\frac{b}{c} = -1 \\Rightarrow b = -2')}. Vậy ${m('a + b + c = 1 + (-2) + 2 = 1')}.`
+          }
+        ]
+      },
+
+      3: {
+        title: `Bài 3. Phân thức 2/1 – Nhánh chéo xuống ${m('y = -x + 2 - \\dfrac{1}{x + 1}')}`,
+        badge: 'Vá lỗi dấu TCX & Tâm đối xứng I',
+        descHtml: `
+          <p>Cho hàm số ${m('y = f(x)')} xác định trên ${m('\\mathbb{R} \\setminus \\{-1\\}')} có 2 đường tiệm cận nét đứt:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+            <li><strong>TCĐ:</strong> đường thẳng đứng cắt ${m('Ox')} tại ${m('(-1; 0)')}.</li>
+            <li><strong>TCX:</strong> đường thẳng đi chéo xuống từ trái sang phải, cắt ${m('Oy')} tại ${m('(0; 2)')} và cắt ${m('Ox')} tại ${m('(2; 0)')}.</li>
+            <li><strong>Nhánh trái</strong> (${m('x < -1')}): nằm trên TCX, đạt cực tiểu tại ${m('(-2; 5)')}.</li>
+            <li><strong>Nhánh phải</strong> (${m('x > -1')}): nằm dưới TCX, đạt cực đại tại ${m('(0; 1)')}, cắt ${m('Ox')} tại ${m('x \\approx -0{,}6')} và ${m('x \\approx 1{,}6')}.</li>
+          </ul>
+        `,
+        questions: [
+          {
+            id: '3a', type: 'tf', label: 'a)',
+            text: `Đường tiệm cận xiên của đồ thị là đường thẳng ${m('y = x + 2')}.`,
+            correct: false,
+            explain: `<strong>Sai dấu hệ số góc!</strong> Đường TCX đi <strong>chéo xuống</strong> qua ${m('(0; 2)')} và ${m('(2; 0)')} nên hệ số góc âm: ${m('y = -x + 2')}.`
+          },
+          {
+            id: '3b', type: 'tf', label: 'b)',
+            text: `Tâm đối xứng của đồ thị là điểm ${m('I(-1; 3)')}.`,
+            correct: true,
+            explain: `Thay ${m('x = -1')} vào TCX ${m('y = -x + 2')} ta được ${m('y = -(-1) + 2 = 3')}. Vậy giao điểm 2 tiệm cận là ${m('I(-1; 3)')}.`
+          },
+          {
+            id: '3c', type: 'tf', label: 'c)',
+            text: `Khoảng cách từ gốc tọa độ ${m('O')} đến đường tiệm cận xiên bằng ${m('\\sqrt{2}')}.`,
+            correct: true,
+            explain: `TCX có dạng ${m('x + y - 2 = 0')}. Khoảng cách ${m('d(O, \\text{TCX}) = \\dfrac{|0 + 0 - 2|}{\\sqrt{1^2 + 1^2}} = \\dfrac{2}{\\sqrt{2}} = \\sqrt{2}')}.`
+          },
+          {
+            id: '3d', type: 'tf', label: 'd)',
+            text: `Đường thẳng ${m('y = 3')} cắt đồ thị hàm số tại đúng ${m('1')} điểm.`,
+            correct: false,
+            explain: `<strong>Sai!</strong> Vì ${m('y_{\\text{CĐ}} = 1 < 3 < 5 = y_{\\text{CT}}')}, đường thẳng ${m('y = 3')} nằm lọt thỏm vào khoảng trống giữa 2 nhánh nên có <strong>0 giao điểm</strong> (lưu ý tâm ${m('I(-1; 3)')} không thuộc đồ thị).`
+          }
+        ]
+      },
+
+      4: {
+        title: `Bài 4. Phân thức 2/1 – Mẫu ${m('2x - 1')}: ${m('y = 2x + 2 + \\dfrac{1}{2x - 1}')}`,
+        badge: 'Trả lời ngắn • Vá lỗi mẫu khác 1 & Bẫy rút gọn',
+        descHtml: `
+          <p>Cho hàm số ${m('y = f(x)')} xác định trên ${m('\\mathbb{R} \\setminus \\left\\{\\frac{1}{2}\\right\\}')} có 2 đường tiệm cận nét đứt:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+            <li><strong>TCĐ:</strong> đường thẳng đứng cắt ${m('Ox')} tại ${m('\\left(\\frac{1}{2}; 0\\right)')}.</li>
+            <li><strong>TCX:</strong> đường thẳng đi chéo lên, cắt ${m('Ox')} tại ${m('(-1; 0)')} và cắt ${m('Oy')} tại ${m('(0; 2)')}.</li>
+            <li><strong>Nhánh trái</strong> (${m('x < \\frac{1}{2}')}): đạt cực đại tại ${m('(0; 1)')}, cắt ${m('Ox')} tại ${m('x \\approx -0{,}8')} và ${m('x \\approx 0{,}3')}.</li>
+            <li><strong>Nhánh phải</strong> (${m('x > \\frac{1}{2}')}): đạt cực tiểu tại ${m('(1; 5)')}.</li>
+          </ul>
+        `,
+        questions: [
+          {
+            id: '4a', type: 'short', label: 'a)',
+            text: `Phương trình đường tiệm cận xiên:`,
+            placeholder: 'VD: y = 2x + 2',
+            check: val => {
+              const s = val.toLowerCase().replace(/\s+/g, '');
+              return s === 'y=2x+2' || s === '2x+2';
+            },
+            explain: `Đường thẳng đi qua ${m('(-1; 0)')} và ${m('(0; 2)')} có hệ số góc ${m('k = \\frac{2-0}{0-(-1)} = 2')}, tung độ gốc ${m('q = 2 \\Rightarrow y = 2x + 2')}.`
+          },
+          {
+            id: '4b', type: 'short', label: 'b)',
+            text: `Tọa độ tâm đối xứng ${m('I')} của đồ thị:`,
+            placeholder: 'VD: (1/2; 3) hoặc (0.5; 3)',
+            check: val => {
+              const s = val.toLowerCase().replace(/\s+/g, '').replace(/^i/, '');
+              return ['(1/2;3)', '(0.5;3)', '(0,5;3)', '(1/2,3)', '(0.5,3)'].includes(s);
+            },
+            explain: `Giao điểm của TCĐ ${m('x = \\frac{1}{2}')} và TCX ${m('y = 2x + 2')}: thay ${m('x = \\frac{1}{2} \\Rightarrow y = 2(\\frac{1}{2}) + 2 = 3')}. Vậy ${m('I\\left(\\frac{1}{2}; 3\\right)')}.`
+          },
+          {
+            id: '4c', type: 'short', label: 'c)',
+            text: `Diện tích tam giác tạo bởi đường tiệm cận xiên với hai trục ${m('Ox, Oy')}:`,
+            placeholder: 'Nhập số...',
+            check: val => {
+              const v = parseFloat(val.replace(',', '.').trim());
+              return !Number.isNaN(v) && Math.abs(v - 1) < 1e-6;
+            },
+            explain: `TCX cắt ${m('Ox')} tại ${m('A(-1; 0) \\Rightarrow OA = 1')}, cắt ${m('Oy')} tại ${m('B(0; 2) \\Rightarrow OB = 2')}. Diện tích ${m('S_{\\triangle OAB} = \\frac{1}{2} \\cdot OA \\cdot OB = \\frac{1}{2} \\cdot 1 \\cdot 2 = 1')}.`
+          },
+          {
+            id: '4d', type: 'short', label: 'd)',
+            text: `Khoảng cách từ gốc tọa độ ${m('O')} đến đường tiệm cận xiên (làm tròn đến hàng phần trăm):`,
+            placeholder: 'VD: 0.89',
+            check: val => {
+              const v = parseFloat(val.replace(',', '.').trim());
+              return !Number.isNaN(v) && Math.abs(v - 0.89) < 0.005;
+            },
+            explain: `TCX: ${m('2x - y + 2 = 0')}. Ta có ${m('d(O, \\text{TCX}) = \\dfrac{|2|}{\\sqrt{2^2 + (-1)^2}} = \\dfrac{2}{\\sqrt{5}} \\approx 0{,}89')}.`
+          },
+          {
+            id: '4e', type: 'tf', label: 'Câu chốt',
+            text: `Xét riêng hàm số ${m('h(x) = \\dfrac{x^2 - 5x + 6}{x - 3}')}, khẳng định "đồ thị ${m('h(x)')} có đường tiệm cận xiên ${m('y = x - 2')}" là Đúng hay Sai?`,
+            correct: false,
+            explain: `<strong>Sai!</strong> Vì ${m('x^2 - 5x + 6 = (x - 3)(x - 2)')} nên với ${m('x \\neq 3')}, ${m('h(x) = x - 2')} (số dư bằng 0). Đồ thị chỉ là đường thẳng ${m('y = x - 2')} bị <strong>khuyết điểm ${m('(3; 1)')}</strong>, hoàn toàn không có tiệm cận xiên! Bấm nút "Minh họa Câu chốt" bên trái để xem lỗ hổng tại ${m('(3; 1)')}.`
+          }
+        ]
+      },
+
+      5: {
+        title: `Bài 5. Đồ thị hàm đạo hàm ${m("y = f'(x)")}`,
+        badge: 'Chuẩn Câu 1 Phần III Đề 07 & Đề 09',
+        descHtml: `
+          <div class="p-3 rounded-xl bg-rose-50 border-2 border-rose-200 text-rose-800 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">!</span>
+            <span>LƯU Ý QUAN TRỌNG: Đây là đồ thị của ${m("y = f'(x)")}, KHÔNG phải ${m('y = f(x)')}!</span>
+          </div>
+          <p class="mt-2">Đồ thị của ${m("y = f'(x)")} là đường cong bậc ba liên tục trên ${m('\\mathbb{R}')}:</p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>Nhánh trái đi xuống ${m('-\\infty')}, nhánh phải đi lên ${m('+\\infty')}.</li>
+            <li>Từ trái sang phải: cắt ${m('Ox')} tại ${m('(-2; 0)')}, đạt đỉnh trên ${m('Ox')} tại ${m('(-0{,}8; 4{,}1)')}, cắt ${m('Oy')} tại ${m('(0; 3)')}, cắt ${m('Ox')} tại ${m('(1; 0)')}, xuống đáy tại ${m('(2{,}1; -2)')}, rồi cắt ${m('Ox')} tại ${m('(3; 0)')} đi lên ${m('+\\infty')}.</li>
+          </ul>
+        `,
+        questions: [
+          {
+            id: '5a', type: 'double_short', label: 'a)',
+            text: `Hàm số gốc ${m('y = f(x)')} có bao nhiêu điểm cực đại và bao nhiêu điểm cực tiểu?`,
+            fields: [
+              { key: 'cd', label: 'Số điểm cực đại:', expected: 1 },
+              { key: 'ct', label: 'Số điểm cực tiểu:', expected: 2 }
+            ],
+            explain: `Nhìn đồ thị ${m("f'(x)")} đổi dấu qua trục ${m('Ox')}:<br>• Tại ${m('x = -2')}: đổi dấu ${m('(-) \\to (+)')} ⇒ <strong>Cực tiểu</strong>.<br>• Tại ${m('x = 1')}: đổi dấu ${m('(+) \\to (-)')} ⇒ <strong>Cực đại</strong>.<br>• Tại ${m('x = 3')}: đổi dấu ${m('(-) \\to (+)')} ⇒ <strong>Cực tiểu</strong>.<br>Vậy hàm ${m('f(x)')} có <strong>1 điểm cực đại</strong> và <strong>2 điểm cực tiểu</strong>.`
+          },
+          {
+            id: '5b', type: 'short', label: 'b)',
+            text: `Hàm số hợp ${m('g(x) = f(x^2)')} có tất cả bao nhiêu điểm cực trị?`,
+            placeholder: 'Nhập số điểm cực trị...',
+            check: val => parseInt(val.trim(), 10) === 5,
+            explain: `Ta có ${m("g'(x) = 2x \\cdot f'(x^2) = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = 0 \\\\ x^2 = -2 \\text{ (vô nghiệm)} \\\\ x^2 = 1 \\Leftrightarrow x = \\pm 1 \\\\ x^2 = 3 \\Leftrightarrow x = \\pm \\sqrt{3} \\end{array}\\right.")}. Tất cả 5 nghiệm ${m('\\{-\\sqrt{3}, -1, 0, 1, \\sqrt{3}\\}')} đều là nghiệm đơn nên ${m('g(x)')} có <strong>5 điểm cực trị</strong>.`
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. SVG RENDERERS FOR EACH EXERCISE
+    // =========================================================================
+    function renderCurrentGraph() {
+      const svg = document.getElementById('main-svg');
+      const extraPanel = document.getElementById('extra-visual-panel');
+      extraPanel.classList.add('hidden');
+      extraPanel.innerHTML = '';
+
+      if (currentEx === 1) renderGraph1(svg);
+      else if (currentEx === 2) renderGraph2(svg);
+      else if (currentEx === 3) renderGraph3(svg);
+      else if (currentEx === 4) renderGraph4(svg);
+      else if (currentEx === 5) renderGraph5(svg, extraPanel);
+    }
+
+    // --- BÀI 1: y = -x^3 + 6x^2 - 9x + 4 ---
+    function renderGraph1(svg) {
+      const p = createPlotter(-1.2, 5.2, -2, 6);
+      const f = x => -x * x * x + 6 * x * x - 9 * x + 4;
+      let mup = p.baseMarkup('ex1');
+
+      if (layers.curve) {
+        mup += `<path d="${p.curvePath(f)}" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" clip-path="url(#ex1-clip)" />`;
+      }
+
+      if (layers.points) {
+        const pts = [
+          { x: 0, y: 4, lbl: '(0; 4)', col: '#0284c7', dx: 10, dy: -6 },
+          { x: 1, y: 0, lbl: 'CT (1; 0)', col: '#10b981', dx: -28, dy: 24 },
+          { x: 2, y: 2, lbl: 'I(2; 2)', col: '#7c3aed', dx: 10, dy: 6 },
+          { x: 3, y: 4, lbl: 'CĐ (3; 4)', col: '#f59e0b', dx: -16, dy: -14 },
+          { x: 4, y: 0, lbl: '(4; 0)', col: '#0284c7', dx: 10, dy: -8 }
+        ];
+        pts.forEach(pt => {
+          mup += p.projLines(pt.x, pt.y);
+          mup += p.dot(pt.x, pt.y, pt.col, 5.5);
+          mup += p.badge(pt.x, pt.y, pt.lbl, pt.col, pt.dx, pt.dy);
+        });
+      }
+
+      // Interactive horizontal line y = m
+      if (toolState.ex1_showM) {
+        const mv = toolState.ex1_m;
+        const sy = p.toY(mv);
+        mup += `<line x1="${p.padL}" y1="${sy}" x2="${SVG_W - p.padR}" y2="${sy}" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="7,4" />`;
+
+        // Find real roots of f(x) = m on [-1.5, 5.5]
+        const roots = [];
+        const step = 0.005;
+        let prevX = -1.2, prevV = f(prevX) - mv;
+        for (let x = -1.2 + step; x <= 5.2; x += step) {
+          const val = f(x) - mv;
+          if (Math.abs(val) < 1e-4) {
+            if (!roots.length || Math.abs(x - roots[roots.length - 1]) > 0.08) roots.push(x);
+          } else if (prevV * val < 0) {
+            const rx = prevX - prevV * (x - prevX) / (val - prevV);
+            if (!roots.length || Math.abs(rx - roots[roots.length - 1]) > 0.08) roots.push(rx);
+          }
+          prevX = x; prevV = val;
+        }
+        // Handle exact tangent cases at m=0 (x=1) and m=4 (x=3)
+        if (Math.abs(mv) < 0.02 && !roots.some(r => Math.abs(r - 1) < 0.1)) roots.push(1);
+        if (Math.abs(mv - 4) < 0.02 && !roots.some(r => Math.abs(r - 3) < 0.1)) roots.push(3);
+
+        roots.forEach(rx => {
+          mup += `<circle cx="${p.toX(rx)}" cy="${sy}" r="6.5" fill="#e11d48" stroke="#fff" stroke-width="2" />`;
+        });
+        mup += p.badge(-1.0, mv, `y = ${mv.toFixed(1)} (${roots.length} nghiệm)`, '#e11d48', 4, -10);
+      }
+
+      svg.innerHTML = mup;
+    }
+
+    // --- BÀI 2: y = (x - 2)/(x + 2) ---
+    function renderGraph2(svg) {
+      const p = createPlotter(-8, 5, -5.5, 6.5);
+      const f = x => (x - 2) / (x + 2);
+      let mup = p.baseMarkup('ex2');
+
+      // Trap region (-3; 0)
+      if (toolState.ex2_trap) {
+        const x1 = p.toX(-3), x2 = p.toX(0);
+        mup += `<rect x="${x1}" y="${p.padT}" width="${x2 - x1}" height="${p.plotH}" fill="#ffe4e6" opacity="0.55" />`;
+        mup += `<line x1="${p.toX(-2)}" y1="${p.padT}" x2="${p.toX(-2)}" y2="${SVG_H - p.padB}" stroke="#e11d48" stroke-width="4" stroke-dasharray="8,5" class="blink-warn" />`;
+        mup += p.badge(-2, 5.5, 'CẢNH BÁO: TCĐ x = -2 cắt ngang (-3; 0)!', '#e11d48', -115, 0);
+      }
+
+      if (layers.points) {
+        const sx0 = p.toX(-2), sy0 = p.toY(1);
+        mup += `<line x1="${sx0}" y1="${p.padT}" x2="${sx0}" y2="${SVG_H - p.padB}" stroke="#f97316" stroke-width="2.2" stroke-dasharray="7,5" />`;
+        mup += `<line x1="${p.padL}" y1="${sy0}" x2="${SVG_W - p.padR}" y2="${sy0}" stroke="#8b5cf6" stroke-width="2.2" stroke-dasharray="7,5" />`;
+        mup += p.badge(-2, -4.5, 'TCĐ: x = -2', '#ea580c', 6, 0);
+        mup += p.badge(-7.8, 1, 'TCN: y = 1', '#7c3aed', 4, -10);
+        mup += p.dot(-2, 1, '#4f46e5', 6);
+        mup += p.badge(-2, 1, 'I(-2; 1)', '#4f46e5', 8, -10);
+      }
+
+      if (layers.curve) {
+        mup += `<path d="${p.curvePath(f, -2)}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" clip-path="url(#ex2-clip)" />`;
+      }
+
+      // Highlight segment [-1; 2]
+      if (toolState.ex2_seg) {
+        mup += `<path d="${p.curvePath(f, -2, -1, 2)}" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" clip-path="url(#ex2-clip)" />`;
+        mup += p.dot(-1, -3, '#10b981', 7);
+        mup += p.badge(-1, -3, 'Min f(x) = -3 ⇒ Min g(x) = 0', '#059669', 10, 12);
+      }
+
+      if (layers.points) {
+        const pts = [
+          [-6, 2], [-4, 3], [-3, 5], [-1, -3], [0, -1], [2, 0]
+        ];
+        pts.forEach(([x, y]) => {
+          mup += p.projLines(x, y, '#cbd5e1');
+          mup += p.dot(x, y, '#0284c7', 4.5);
+          mup += p.badge(x, y, `(${x}; ${y})`, '#334155', x < -2 ? -52 : 8, y > 0 ? -8 : 16);
+        });
+      }
+
+      svg.innerHTML = mup;
+    }
+
+    // --- BÀI 3: y = -x + 2 - 1/(x + 1) ---
+    function renderGraph3(svg) {
+      const p = createPlotter(-6, 4.5, -3.5, 8.5);
+      const f = x => -x + 2 - 1 / (x + 1);
+      let mup = p.baseMarkup('ex3');
+
+      if (layers.points) {
+        // TCĐ x = -1
+        mup += `<line x1="${p.toX(-1)}" y1="${p.padT}" x2="${p.toX(-1)}" y2="${SVG_H - p.padB}" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="7,5" />`;
+        // TCX y = -x + 2
+        mup += `<line x1="${p.toX(-6)}" y1="${p.toY(8)}" x2="${p.toX(4.5)}" y2="${p.toY(-2.5)}" stroke="#8b5cf6" stroke-width="2.2" stroke-dasharray="7,5" clip-path="url(#ex3-clip)" />`;
+        mup += p.badge(-1, -2.8, 'TCĐ: x = -1', '#e11d48', 8, 0);
+        mup += p.badge(2.1, 0, 'TCX: y = -x + 2', '#7c3aed', 4, -14);
+
+        // I(-1; 3)
+        mup += p.projLines(-1, 3, '#a5b4fc');
+        mup += p.dot(-1, 3, '#4f46e5', 6);
+        mup += p.badge(-1, 3, 'I(-1; 3)', '#4f46e5', 10, -8);
+
+        // Points on TCX & Extrema
+        mup += p.dot(0, 2, '#8b5cf6', 4.5);
+        mup += p.dot(2, 0, '#8b5cf6', 4.5);
+        mup += p.projLines(-2, 5);
+        mup += p.dot(-2, 5, '#10b981', 5.5);
+        mup += p.badge(-2, 5, 'CT (-2; 5)', '#059669', -74, -8);
+        mup += p.dot(0, 1, '#f59e0b', 5.5);
+        mup += p.badge(0, 1, 'CĐ (0; 1)', '#d97706', 10, 6);
+      }
+
+      if (layers.curve) {
+        mup += `<path d="${p.curvePath(f, -1)}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" clip-path="url(#ex3-clip)" />`;
+      }
+
+      // Tool 1: Distance OH from O(0,0) to y = -x + 2 at H(1,1)
+      if (toolState.ex3_dist) {
+        mup += `<line x1="${p.toX(0)}" y1="${p.toY(0)}" x2="${p.toX(1)}" y2="${p.toY(1)}" stroke="#e11d48" stroke-width="3" />`;
+        mup += p.dot(1, 1, '#e11d48', 5);
+        mup += p.badge(1, 1, 'H(1; 1) • OH = √2', '#e11d48', 10, -4);
+      }
+
+      // Tool 2: Horizontal line y = 3
+      if (toolState.ex3_y3) {
+        const sy = p.toY(3);
+        mup += `<line x1="${p.padL}" y1="${sy}" x2="${SVG_W - p.padR}" y2="${sy}" stroke="#d97706" stroke-width="2.6" stroke-dasharray="6,4" />`;
+        mup += p.badge(1.2, 3, 'y = 3 (0 giao điểm với đồ thị!)', '#b45309', 0, -10);
+      }
+
+      svg.innerHTML = mup;
+    }
+
+    // --- BÀI 4: y = 2x + 2 + 1/(2x - 1) OR Hole Demo h(x) ---
+    function renderGraph4(svg) {
+      if (toolState.ex4_holeMode) {
+        // Minh họa Câu chốt h(x) = (x^2 - 5x + 6)/(x - 3) = x - 2 (x != 3)
+        const p = createPlotter(-1.5, 5.5, -3, 4);
+        let mup = p.baseMarkup('ex4h');
+        mup += `<line x1="${p.toX(-1)}" y1="${p.toY(-3)}" x2="${p.toX(5.5)}" y2="${p.toY(3.5)}" stroke="#2563eb" stroke-width="3.2" clip-path="url(#ex4h-clip)" />`;
+        mup += p.projLines(3, 1, '#f43f5e');
+        // Hollow circle (hole) at (3; 1)
+        mup += `<circle cx="${p.toX(3)}" cy="${p.toY(1)}" r="7" fill="#ffffff" stroke="#e11d48" stroke-width="3" />`;
+        mup += p.badge(3, 1, 'Lỗ hổng (3; 1) — Rút gọn ra đường thẳng y = x - 2!', '#e11d48', -160, -22);
+        svg.innerHTML = mup;
+        return;
+      }
+
+      const p = createPlotter(-3, 3.5, -3.5, 8.5);
+      const f = x => 2 * x + 2 + 1 / (2 * x - 1);
+      let mup = p.baseMarkup('ex4');
+
+      // Triangle OAB
+      if (toolState.ex4_tri) {
+        const ptsStr = `${p.toX(0)},${p.toY(0)} ${p.toX(-1)},${p.toY(0)} ${p.toX(0)},${p.toY(2)}`;
+        mup += `<polygon points="${ptsStr}" fill="#fde68a" opacity="0.65" stroke="#d97706" stroke-width="2" />`;
+        mup += p.badge(-1, 2.2, 'S = ½ · 1 · 2 = 1', '#b45309', -30, 0);
+      }
+
+      if (layers.points) {
+        // TCĐ x = 0.5
+        mup += `<line x1="${p.toX(0.5)}" y1="${p.padT}" x2="${p.toX(0.5)}" y2="${SVG_H - p.padB}" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="7,5" />`;
+        // TCX y = 2x + 2
+        mup += `<line x1="${p.toX(-3)}" y1="${p.toY(-4)}" x2="${p.toX(3.5)}" y2="${p.toY(9)}" stroke="#8b5cf6" stroke-width="2.2" stroke-dasharray="7,5" clip-path="url(#ex4-clip)" />`;
+        mup += p.badge(0.5, -2.8, 'TCĐ: x = 1/2', '#e11d48', 8, 0);
+        mup += p.badge(1.6, 5.2, 'TCX: y = 2x + 2', '#7c3aed', 6, 16);
+
+        // I(0.5; 3)
+        mup += p.projLines(0.5, 3, '#a5b4fc');
+        mup += p.dot(0.5, 3, '#4f46e5', 6);
+        mup += p.badge(0.5, 3, 'I(1/2; 3)', '#4f46e5', 10, 6);
+
+        // Extrema & TCX intercepts
+        mup += p.dot(-1, 0, '#8b5cf6', 4.5);
+        mup += p.dot(0, 2, '#8b5cf6', 4.5);
+        mup += p.dot(0, 1, '#f59e0b', 5.5);
+        mup += p.badge(0, 1, 'CĐ (0; 1)', '#d97706', -74, 6);
+        mup += p.projLines(1, 5);
+        mup += p.dot(1, 5, '#10b981', 5.5);
+        mup += p.badge(1, 5, 'CT (1; 5)', '#059669', 10, -6);
+      }
+
+      if (layers.curve) {
+        mup += `<path d="${p.curvePath(f, 0.5)}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" clip-path="url(#ex4-clip)" />`;
+      }
+
+      // Distance OH: H(-0.8; 0.4)
+      if (toolState.ex4_dist) {
+        mup += `<line x1="${p.toX(0)}" y1="${p.toY(0)}" x2="${p.toX(-0.8)}" y2="${p.toY(0.4)}" stroke="#e11d48" stroke-width="3" />`;
+        mup += p.dot(-0.8, 0.4, '#e11d48', 5);
+        mup += p.badge(-0.8, 0.4, 'OH = 2/√5 ≈ 0.89', '#e11d48', -115, -10);
+      }
+
+      svg.innerHTML = mup;
+    }
+
+    // --- BÀI 5: f'(x) = 0.5(x + 2)(x - 1)(x - 3) ---
+    function renderGraph5(svg, extraPanel) {
+      const p = createPlotter(-3.2, 4.2, -3.5, 5.5);
+      const fp = x => 0.5 * (x + 2) * (x - 1) * (x - 3);
+      let mup = p.baseMarkup('ex5');
+
+      // Shaded (+) and (-) regions
+      if (toolState.ex5_signs) {
+        function buildArea(x1, x2, color) {
+          let pts = `${p.toX(x1)},${p.toY(0)}`;
+          for (let i = 0; i <= 60; i++) {
+            const x = x1 + (i / 60) * (x2 - x1);
+            pts += ` ${p.toX(x).toFixed(1)},${p.toY(fp(x)).toFixed(1)}`;
+          }
+          pts += ` ${p.toX(x2)},${p.toY(0)}`;
+          return `<polygon points="${pts}" fill="${color}" opacity="0.22" clip-path="url(#ex5-clip)" />`;
+        }
+        mup += buildArea(-3.2, -2, '#f43f5e');
+        mup += buildArea(-2, 1, '#10b981');
+        mup += buildArea(1, 3, '#f43f5e');
+        mup += buildArea(3, 4.2, '#10b981');
+
+        mup += p.badge(-2.6, -1.6, '(-)', '#e11d48', -12, 0);
+        mup += p.badge(-0.6, 2.0, '(+)', '#059669', -12, 0);
+        mup += p.badge(2.0, -1.1, '(-)', '#e11d48', -12, 0);
+        mup += p.badge(3.5, 1.8, '(+)', '#059669', -12, 0);
+      }
+
+      if (layers.curve) {
+        mup += `<path d="${p.curvePath(fp)}" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" clip-path="url(#ex5-clip)" />`;
+        mup += p.badge(3.1, 4.6, "Đồ thị y = f'(x)", '#dc2626', -40, 0);
+      }
+
+      if (layers.points) {
+        [[-2, 0], [1, 0], [3, 0]].forEach(([x, y]) => {
+          mup += p.dot(x, y, '#0f172a', 5.5);
+          mup += p.badge(x, y, `(${x}; 0)`, '#0f172a', -22, 24);
+        });
+        mup += p.dot(0, 3, '#0284c7', 5);
+        mup += p.badge(0, 3, '(0; 3)', '#0284c7', 10, -4);
+      }
+
+      svg.innerHTML = mup;
+
+      // Extra Sign Table Panel
+      if (toolState.ex5_table) {
+        extraPanel.classList.remove('hidden');
+        extraPanel.innerHTML = `
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Bảng xét dấu trực quan ${m("f'(x)")} &amp; Nghiệm của ${m("g'(x) = 2x \\cdot f'(x^2)")}</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-center text-xs border-collapse border border-slate-200">
+              <tr class="bg-slate-50 font-bold text-slate-700">
+                <td class="border border-slate-200 p-2 w-16">${m('x')}</td>
+                <td class="border border-slate-200 p-2">${m('-\\infty')}</td>
+                <td class="border border-slate-200 p-2 bg-emerald-50 text-emerald-700">-2</td>
+                <td class="border border-slate-200 p-2"></td>
+                <td class="border border-slate-200 p-2 bg-amber-50 text-amber-700">1</td>
+                <td class="border border-slate-200 p-2"></td>
+                <td class="border border-slate-200 p-2 bg-emerald-50 text-emerald-700">3</td>
+                <td class="border border-slate-200 p-2">${m('+\\infty')}</td>
+              </tr>
+              <tr class="font-bold">
+                <td class="border border-slate-200 p-2 bg-slate-50">${m("f'(x)")}</td>
+                <td class="border border-slate-200 p-2 text-rose-600">−</td>
+                <td class="border border-slate-200 p-2">0</td>
+                <td class="border border-slate-200 p-2 text-emerald-600">+</td>
+                <td class="border border-slate-200 p-2">0</td>
+                <td class="border border-slate-200 p-2 text-rose-600">−</td>
+                <td class="border border-slate-200 p-2">0</td>
+                <td class="border border-slate-200 p-2 text-emerald-600">+</td>
+              </tr>
+              <tr class="font-bold text-slate-800">
+                <td class="border border-slate-200 p-2 bg-slate-50">${m('f(x)')}</td>
+                <td class="border border-slate-200 p-2 text-rose-500 text-base">↘</td>
+                <td class="border border-slate-200 p-2 text-emerald-700">CT</td>
+                <td class="border border-slate-200 p-2 text-emerald-500 text-base">↗</td>
+                <td class="border border-slate-200 p-2 text-amber-700">CĐ</td>
+                <td class="border border-slate-200 p-2 text-rose-500 text-base">↘</td>
+                <td class="border border-slate-200 p-2 text-emerald-700">CT</td>
+                <td class="border border-slate-200 p-2 text-emerald-500 text-base">↗</td>
+              </tr>
+            </table>
+          </div>
+          <div class="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
+            <strong>Trục 5 nghiệm đơn của ${m("g'(x) = 2x \\cdot f'(x^2) = 0")}:</strong>
+            <div class="mt-1.5 flex items-center justify-between max-w-md font-bold text-blue-700">
+              <span>${m('-\\sqrt{3}')}</span><span>•</span>
+              <span>${m('-1')}</span><span>•</span>
+              <span>${m('0')}</span><span>•</span>
+              <span>${m('1')}</span><span>•</span>
+              <span>${m('\\sqrt{3}')}</span>
+            </div>
+          </div>
+        `;
+        renderTexInElement(extraPanel);
+      }
+    }
+
+    // =========================================================================
+    // 5. EXERCISE-SPECIFIC CONTROLS RENDERER
+    // =========================================================================
+    function renderControls() {
+      const box = document.getElementById('ex-controls');
+      if (currentEx === 1) {
+        box.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="toggleTool('ex1_showM')" class="toggle-pill ${toolState.ex1_showM ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+                ${toolState.ex1_showM ? '✓ Đang bật' : '○ Bật'} đường thẳng ngang y = m (Kiểm chứng ý c)
+              </button>
+              <div class="flex gap-1.5">
+                <button onclick="setEx1M(0)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-blue-400">m = 0</button>
+                <button onclick="setEx1M(2)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-blue-400">m = 2</button>
+                <button onclick="setEx1M(4)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-blue-400">m = 4</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 ${toolState.ex1_showM ? '' : 'opacity-45 pointer-events-none'}">
+              <span class="text-xs font-bold text-slate-600 shrink-0">m = <span id="ex1-m-val" class="text-rose-600">${toolState.ex1_m.toFixed(1)}</span></span>
+              <input type="range" min="-1.5" max="5.5" step="0.1" value="${toolState.ex1_m}" oninput="setEx1M(parseFloat(this.value))" class="w-full" />
+            </div>
+          </div>
+        `;
+      } else if (currentEx === 2) {
+        box.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleTool('ex2_trap')" class="toggle-pill ${toolState.ex2_trap ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Soi bẫy khoảng (-3; 0)
+            </button>
+            <button onclick="toggleTool('ex2_seg')" class="toggle-pill ${toolState.ex2_seg ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Soi đoạn [-1; 2] (Min f(x))
+            </button>
+          </div>
+        `;
+      } else if (currentEx === 3) {
+        box.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleTool('ex3_dist')" class="toggle-pill ${toolState.ex3_dist ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Khoảng cách từ O đến TCX (OH = √2)
+            </button>
+            <button onclick="toggleTool('ex3_y3')" class="toggle-pill ${toolState.ex3_y3 ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Kiểm tra đường thẳng y = 3
+            </button>
+          </div>
+        `;
+      } else if (currentEx === 4) {
+        box.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleTool('ex4_tri')" class="toggle-pill ${toolState.ex4_tri ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Tam giác OAB (TCX &amp; 2 trục)
+            </button>
+            <button onclick="toggleTool('ex4_dist')" class="toggle-pill ${toolState.ex4_dist ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Khoảng cách d(O, TCX)
+            </button>
+            <button onclick="toggleTool('ex4_holeMode')" class="toggle-pill ${toolState.ex4_holeMode ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              ${toolState.ex4_holeMode ? '← Quay lại đồ thị Bài 4' : 'Minh họa Câu chốt h(x) (Lỗ hổng)'}
+            </button>
+          </div>
+        `;
+      } else if (currentEx === 5) {
+        box.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleTool('ex5_signs')" class="toggle-pill ${toolState.ex5_signs ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Tô màu vùng dấu (+) và (-)
+            </button>
+            <button onclick="toggleTool('ex5_table')" class="toggle-pill ${toolState.ex5_table ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold">
+              Bảng xét dấu f'(x) &amp; g'(x)
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function setEx1M(val) {
+      toolState.ex1_showM = true;
+      toolState.ex1_m = val;
+      renderControls();
+      renderCurrentGraph();
+    }
+
+    function toggleTool(key) {
+      toolState[key] = !toolState[key];
+      if (key === 'ex4_holeMode' && toolState.ex4_holeMode) {
+        toolState.ex4_tri = false;
+        toolState.ex4_dist = false;
+      }
+      renderControls();
+      renderCurrentGraph();
+    }
+
+    function toggleLayer(name) {
+      layers[name] = !layers[name];
+      updateLayerButtons();
+      renderCurrentGraph();
+    }
+
+    function setPracticeMode(hideCurve) {
+      layers.curve = !hideCurve;
+      layers.points = true;
+      updateLayerButtons();
+      renderCurrentGraph();
+    }
+
+    function updateLayerButtons() {
+      const bp = document.getElementById('btn-layer-points');
+      const bc = document.getElementById('btn-layer-curve');
+      bp.className = `toggle-pill ${layers.points ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5`;
+      bc.className = `toggle-pill ${layers.curve ? 'on' : 'off'} px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5`;
+    }
+
+    // =========================================================================
+    // 6. PROBLEM & INTERACTIVE QUESTIONS RENDERING + GRADING
+    // =========================================================================
+    function renderExerciseUI() {
+      const ex = EXERCISES[currentEx];
+      document.getElementById('graph-title').innerHTML = ex.title;
+      renderTexInElement(document.getElementById('graph-title'));
+
+      // Problem description
+      const pCard = document.getElementById('problem-card');
+      pCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">${ex.badge}</span>
+        </div>
+        <div class="text-xs sm:text-sm leading-relaxed space-y-2">${ex.descHtml}</div>
+      `;
+      renderTexInElement(pCard);
+
+      // Questions
+      const qCont = document.getElementById('questions-container');
+      qCont.innerHTML = ex.questions.map(q => buildQuestionCard(q)).join('');
+      renderTexInElement(qCont);
+
+      renderControls();
+      renderCurrentGraph();
+    }
+
+    function buildQuestionCard(q) {
+      const st = answersState[q.id];
+      const borderClass = !st ? 'border-slate-200' : (st.correct ? 'border-emerald-400 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30');
+
+      let inputHtml = '';
+      if (q.type === 'tf') {
+        const tActive = st && st.userVal === true;
+        const fActive = st && st.userVal === false;
+        inputHtml = `
+          <div class="flex gap-2.5 mt-3">
+            <button onclick="gradeTF('${q.id}', true)" class="flex-1 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${
+              tActive ? (st.correct ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-rose-600 border-rose-600 text-white')
+                      : 'bg-white border-slate-200 text-slate-700 hover:border-blue-400'
+            }">Đúng</button>
+            <button onclick="gradeTF('${q.id}', false)" class="flex-1 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${
+              fActive ? (st.correct ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-rose-600 border-rose-600 text-white')
+                      : 'bg-white border-slate-200 text-slate-700 hover:border-blue-400'
+            }">Sai</button>
+          </div>
+        `;
+      } else if (q.type === 'short') {
+        const val = st ? st.userVal : '';
+        inputHtml = `
+          <div class="flex gap-2 mt-3">
+            <input id="inp-${q.id}" type="text" value="${val.replace(/"/g, '&quot;')}" placeholder="${q.placeholder}"
+              onkeydown="if(event.key==='Enter') gradeShort('${q.id}')"
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button onclick="gradeShort('${q.id}')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shrink-0">
+              Kiểm tra
+            </button>
+          </div>
+        `;
+      } else if (q.type === 'double_short') {
+        const v1 = st ? st.userVal.cd : '';
+        const v2 = st ? st.userVal.ct : '';
+        inputHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">${q.fields[0].label}</label>
+              <input id="inp-${q.id}-cd" type="number" value="${v1}" placeholder="Nhập số..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">${q.fields[1].label}</label>
+              <input id="inp-${q.id}-ct" type="number" value="${v2}" placeholder="Nhập số..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+          <button onclick="gradeDoubleShort('${q.id}')" class="mt-2.5 w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
+            Kiểm tra cả 2 giá trị
+          </button>
+        `;
+      }
+
+      const feedbackHtml = st ? `
+        <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed border ${
+          st.correct ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'
+        }">
+          <div class="font-extrabold mb-1 ${st.correct ? 'text-emerald-700' : 'text-rose-700'}">
+            ${st.correct ? '✓ Chính xác!' : '✕ Chưa chính xác!'}
+          </div>
+          <div>${q.explain}</div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="bg-white rounded-2xl border-2 ${borderClass} p-4 shadow-xs transition">
+          <div class="flex items-start gap-2.5">
+            <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs shrink-0 mt-0.5">${q.label}</span>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${q.text}</div>
+          </div>
+          ${inputHtml}
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function findQuestion(qid) {
+      return EXERCISES[currentEx].questions.find(q => q.id === qid);
+    }
+
+    function gradeTF(qid, userBool) {
+      const q = findQuestion(qid);
+      answersState[qid] = { answered: true, correct: userBool === q.correct, userVal: userBool };
+      updateGlobalScore();
+      renderExerciseUI();
+    }
+
+    function gradeShort(qid) {
+      const q = findQuestion(qid);
+      const val = document.getElementById(`inp-${qid}`).value;
+      if (!val.trim()) return;
+      answersState[qid] = { answered: true, correct: q.check(val), userVal: val };
+      updateGlobalScore();
+      renderExerciseUI();
+    }
+
+    function gradeDoubleShort(qid) {
+      const q = findQuestion(qid);
+      const v1 = document.getElementById(`inp-${qid}-cd`).value;
+      const v2 = document.getElementById(`inp-${qid}-ct`).value;
+      if (v1 === '' || v2 === '') return;
+      const ok = parseInt(v1, 10) === q.fields[0].expected && parseInt(v2, 10) === q.fields[1].expected;
+      answersState[qid] = { answered: true, correct: ok, userVal: { cd: v1, ct: v2 } };
+      updateGlobalScore();
+      renderExerciseUI();
+    }
+
+    function updateGlobalScore() {
+      const correctCount = Object.values(answersState).filter(s => s.correct).length;
+      document.getElementById('global-score').textContent = `${correctCount} / ${TOTAL_ITEMS} ý`;
+    }
+
+    function resetCurrentExercise() {
+      EXERCISES[currentEx].questions.forEach(q => delete answersState[q.id]);
+      updateGlobalScore();
+      renderExerciseUI();
+    }
+
+    // =========================================================================
+    // 7. TAB SWITCHING & INIT
+    // =========================================================================
+    document.querySelectorAll('.ex-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentEx = parseInt(btn.getAttribute('data-ex'), 10);
+        document.querySelectorAll('.ex-tab').forEach(b => {
+          b.className = b === btn
+            ? 'ex-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm'
+            : 'ex-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderExerciseUI();
+      });
+    });
+
+    window.addEventListener('load', () => {
+      updateGlobalScore();
+      renderExerciseUI();
+    });
+  </script>
+</body>
+</html>
